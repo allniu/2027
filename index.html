@@ -36,7 +36,51 @@ const festiveCanvas=document.querySelector("#festiveFX"),fx=festiveCanvas.getCon
 let fxW=0,fxH=0,wealthBits=[];
 function resizeFestive(){fxW=innerWidth;fxH=innerHeight;const d=Math.min(devicePixelRatio||1,1.5);festiveCanvas.width=fxW*d;festiveCanvas.height=fxH*d;fx.setTransform(d,0,0,d,0,0);wealthBits=[];for(let i=0;i<(fxW<700?28:50);i++)wealthBits.push({x:Math.random()*fxW,y:Math.random()*fxH,v:20+Math.random()*55,r:4+Math.random()*5,a:Math.random()*6.28,k:Math.random()<.68?0:(Math.random()<.72?1:2)})}
 resizeFestive();addEventListener("resize",resizeFestive);
-function drawGold(x,y,r,a,coin){fx.save();fx.translate(x,y);fx.rotate(a);const g=fx.createLinearGradient(-r,-r,r,r);g.addColorStop(0,"#fff6b0");g.addColorStop(.45,"#ffd34e");g.addColorStop(1,"#bd7411");fx.fillStyle=g;fx.strokeStyle="#fff0a0";fx.lineWidth=1.2;fx.beginPath();if(coin){fx.arc(0,0,r,0,Math.PI*2)}else{fx.moveTo(-r,-r*.2);fx.quadraticCurveTo(0,-r,r,-r*.2);fx.lineTo(r*.65,r*.4);fx.quadraticCurveTo(0,r*.8,-r*.65,r*.4);fx.closePath()}fx.fill();fx.stroke();if(coin){fx.fillStyle="#fff0a0";fx.font="bold "+r+"px serif";fx.textAlign="center";fx.textBaseline="middle";fx.fillText("¥",0,1)}fx.restore()}
+function drawGold(x,y,r,a,coin){
+ fx.save();fx.translate(x,y);fx.rotate(a);
+ if(coin){
+  // 老式方孔铜钱：厚重铜边、磨损包浆、双层浮雕与方孔
+  fx.save();fx.scale(1,.82);
+  fx.shadowColor="rgba(0,0,0,.55)";fx.shadowBlur=Math.max(2,r*.35);fx.shadowOffsetY=r*.18;
+  const edge=fx.createLinearGradient(-r,-r,r,r);edge.addColorStop(0,"#4d2811");edge.addColorStop(.22,"#d68a35");edge.addColorStop(.48,"#6c3a19");edge.addColorStop(.76,"#e5a84d");edge.addColorStop(1,"#3b2115");
+  fx.fillStyle=edge;fx.beginPath();fx.arc(0,0,r,0,Math.PI*2);fx.fill();
+  fx.shadowBlur=0;fx.shadowOffsetY=0;
+  const face=fx.createRadialGradient(-r*.3,-r*.38,r*.08,0,0,r);face.addColorStop(0,"#f4c779");face.addColorStop(.42,"#bd7834");face.addColorStop(.78,"#80502a");face.addColorStop(1,"#3c291c");
+  fx.fillStyle=face;fx.beginPath();fx.arc(0,0,r*.84,0,Math.PI*2);fx.fill();
+  fx.strokeStyle="#f2c477";fx.lineWidth=Math.max(1,r*.09);fx.beginPath();fx.arc(0,0,r*.72,0,Math.PI*2);fx.stroke();
+  fx.strokeStyle="rgba(54,31,18,.8)";fx.lineWidth=Math.max(.7,r*.045);fx.beginPath();fx.arc(0,0,r*.59,0,Math.PI*2);fx.stroke();
+  // 方孔压暗并带内侧金属倒角
+  const h=r*.29;fx.fillStyle="#211a13";fx.fillRect(-h,-h,h*2,h*2);
+  fx.strokeStyle="#f4c77c";fx.lineWidth=Math.max(1,r*.07);fx.strokeRect(-h,-h,h*2,h*2);
+  fx.strokeStyle="rgba(255,224,157,.65)";fx.lineWidth=Math.max(.6,r*.025);fx.strokeRect(-h*.72,-h*.72,h*1.44,h*1.44);
+  fx.fillStyle="#f6d18b";fx.font="bold "+Math.max(7,r*.36)+"px serif";fx.textAlign="center";fx.textBaseline="middle";
+  fx.fillText("通",0,-r*.49);fx.fillText("宝",0,r*.49);fx.fillText("元",-r*.49,0);fx.fillText("年",r*.49,0);
+  // 局部高光与古铜斑驳
+  fx.strokeStyle="rgba(255,237,183,.72)";fx.lineWidth=Math.max(.8,r*.035);fx.beginPath();fx.arc(0,0,r*.9,Math.PI*1.08,Math.PI*1.72);fx.stroke();
+  for(let i=0;i<5;i++){const q=(i*2.17+1)*r*.53;fx.fillStyle=i%2?"rgba(47,29,18,.22)":"rgba(255,220,150,.2)";fx.beginPath();fx.arc(Math.cos(i*2.4)*q,Math.sin(i*2.4)*q,Math.max(.5,r*.035),0,Math.PI*2);fx.fill()}
+  fx.restore();
+ }else{
+  // 立体金元宝：厚实底腹、翻卷两翼、内凹金槽与高光金边
+  fx.shadowColor="rgba(255,177,37,.7)";fx.shadowBlur=Math.max(4,r*.65);fx.shadowOffsetY=r*.16;
+  const body=fx.createLinearGradient(-r,-r*.55,r,r*.75);body.addColorStop(0,"#fff5bd");body.addColorStop(.16,"#ffdf72");body.addColorStop(.38,"#e9a52b");body.addColorStop(.58,"#a85b12");body.addColorStop(.76,"#ffd45a");body.addColorStop(1,"#8b470b");
+  fx.fillStyle=body;fx.strokeStyle="#fff0a2";fx.lineWidth=Math.max(1,r*.09);
+  fx.beginPath();fx.moveTo(-r*.94,-r*.18);fx.quadraticCurveTo(-r*1.08,-r*.82,-r*.55,-r*.7);fx.quadraticCurveTo(-r*.16,-r*.57,0,-r*.28);fx.quadraticCurveTo(r*.16,-r*.57,r*.55,-r*.7);fx.quadraticCurveTo(r*1.08,-r*.82,r*.94,-r*.18);fx.quadraticCurveTo(r*.83,r*.55,r*.48,r*.69);fx.quadraticCurveTo(0,r*.94,-r*.48,r*.69);fx.quadraticCurveTo(-r*.83,r*.55,-r*.94,-r*.18);fx.closePath();fx.fill();fx.stroke();
+  fx.shadowBlur=0;fx.shadowOffsetY=0;
+  // 两侧卷起的金翅
+  const wing=fx.createLinearGradient(0,-r*.8,0,r*.15);wing.addColorStop(0,"#fff8cf");wing.addColorStop(.38,"#f7c34d");wing.addColorStop(.72,"#b66a13");wing.addColorStop(1,"#ffe18a");
+  fx.fillStyle=wing;fx.beginPath();fx.ellipse(-r*.66,-r*.38,r*.31,r*.24,-.38,0,Math.PI*2);fx.ellipse(r*.66,-r*.38,r*.31,r*.24,.38,0,Math.PI*2);fx.fill();
+  // 元宝内凹的碗口，暗金底衬出厚度
+  const bowl=fx.createLinearGradient(0,-r*.55,0,r*.12);bowl.addColorStop(0,"#fff0a3");bowl.addColorStop(.24,"#b87517");bowl.addColorStop(.7,"#70400e");bowl.addColorStop(1,"#e6a52b");
+  fx.fillStyle=bowl;fx.beginPath();fx.ellipse(0,-r*.28,r*.53,r*.2,0,0,Math.PI*2);fx.fill();
+  fx.strokeStyle="#fff4b4";fx.lineWidth=Math.max(1,r*.07);fx.beginPath();fx.ellipse(0,-r*.3,r*.55,r*.2,0,Math.PI*1.05,Math.PI*1.95);fx.stroke();
+  // 正面柔亮反光带和錾刻纹
+  const shine=fx.createLinearGradient(-r*.7,0,r*.7,0);shine.addColorStop(0,"rgba(255,255,220,0)");shine.addColorStop(.28,"rgba(255,255,222,.72)");shine.addColorStop(.52,"rgba(255,247,190,.18)");shine.addColorStop(1,"rgba(255,255,220,0)");
+  fx.fillStyle=shine;fx.beginPath();fx.ellipse(-r*.23,r*.12,r*.13,r*.39,-.2,0,Math.PI*2);fx.fill();
+  fx.fillStyle="#fff0a5";fx.font="bold "+Math.max(7,r*.32)+"px serif";fx.textAlign="center";fx.textBaseline="middle";fx.shadowColor="#8b4b0b";fx.shadowBlur=2;fx.fillText("元宝",0,r*.35);
+  fx.strokeStyle="rgba(255,241,174,.75)";fx.lineWidth=Math.max(.7,r*.035);fx.beginPath();fx.moveTo(-r*.53,r*.43);fx.quadraticCurveTo(0,r*.75,r*.53,r*.43);fx.stroke();
+ }
+ fx.restore();
+}
 function drawGod(x,y,t){
  const mobile=innerWidth<700, bob=Math.sin(t*.0022)*3, wave=Math.sin(t*.006);
  fx.save();fx.translate(x,y+bob);fx.scale(mobile?1.28:1.9,mobile?1.28:1.9);
