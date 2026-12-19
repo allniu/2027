@@ -5,7 +5,7 @@
 <meta name="description" content="HELLO 2027 — YANGFEI 新年互动烟花盛典">
 <title>HELLO 2027 · YANGFEI</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030713;color:#fff;font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif}#stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:manipulation}.shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 43%,transparent 24%,#02061155 70%,#01030be8 125%),linear-gradient(180deg,#050a1c22,transparent 45%,#020510aa)}.top{position:fixed;top:clamp(18px,4vh,42px);left:0;right:0;text-align:center;pointer-events:none}.eyebrow{font-size:10px;letter-spacing:.48em;color:#d7c18f}.headline{font:400 clamp(25px,5vw,52px) Georgia,serif;letter-spacing:.13em;margin:12px 0 5px;text-shadow:0 0 30px #c58c4b66}.sub{font-size:clamp(10px,1.5vw,13px);letter-spacing:.3em;color:#c4cada}.center{position:fixed;left:50%;top:49%;transform:translate(-50%,-50%);width:95vw;text-align:center;pointer-events:none}.year{font:600 clamp(100px,25vw,270px)/.9 Georgia,serif;letter-spacing:-.075em;background:linear-gradient(180deg,#fff9df,#f5d68e 38%,#b87936 72%,#fff0c0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px #e6a84d66);opacity:.92}.wish{margin-top:20px;font-size:clamp(12px,2vw,18px);letter-spacing:.35em;color:#f5e7c8;text-shadow:0 0 22px #e7b35b88}.bottom{position:fixed;bottom:clamp(22px,4vh,42px);left:50%;transform:translateX(-50%);display:flex;gap:9px;white-space:nowrap;flex-wrap:wrap;justify-content:center;max-width:96vw}.pill{border:1px solid #d7c18f66;background:#071020aa;backdrop-filter:blur(12px);color:#f1dfb9;border-radius:30px;padding:11px 16px;font-size:11px;letter-spacing:.12em;cursor:pointer}.pill:active{transform:scale(.96)}.hint{position:fixed;bottom:clamp(78px,11vh,112px);left:0;right:0;text-align:center;color:#aeb8ce;font-size:10px;letter-spacing:.15em;pointer-events:none}.signature{position:fixed;right:22px;bottom:19px;color:#f1d49a;font-size:11px;letter-spacing:.25em;text-shadow:0 0 18px #f3c56d88}.intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 55%,#14203b,#060c1d 48%,#02050d);transition:opacity 1s,visibility 1s}.intro.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-inner{text-align:center;padding:24px}.intro-kicker{color:#d9bf85;font-size:10px;letter-spacing:.5em}.intro-title{font:clamp(46px,10vw,100px) Georgia,serif;letter-spacing:.06em;margin:20px 0;color:#f5dfad;text-shadow:0 0 40px #d99c4d66}.intro-copy{font-size:12px;letter-spacing:.2em;color:#b5bfd1;margin-bottom:30px}.enter{border:1px solid #e5c98e;background:linear-gradient(120deg,#9c6937,#f0d49b,#9b6a38);color:#15101a;border-radius:30px;padding:14px 32px;font-size:11px;letter-spacing:.22em;cursor:pointer}.sound{position:fixed;right:18px;top:18px;z-index:2}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030713;color:#fff;font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif}#stage{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:manipulation}.shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 43%,transparent 24%,#02061155 70%,#01030be8 125%),linear-gradient(180deg,#050a1c22,transparent 45%,#020510aa)}.top{position:fixed;top:clamp(18px,4vh,42px);left:0;right:0;text-align:center;pointer-events:none}.eyebrow{font-size:10px;letter-spacing:.48em;color:#d7c18f}.headline{font:400 clamp(25px,5vw,52px) Georgia,serif;letter-spacing:.13em;margin:12px 0 5px;text-shadow:0 0 30px #c58c4b66}.sub{font-size:clamp(10px,1.5vw,13px);letter-spacing:.3em;color:#c4cada}.center{position:fixed;left:50%;top:49%;transform:translate(-50%,-50%);width:95vw;text-align:center;pointer-events:none}.year{font:600 clamp(100px,25vw,270px)/.9 Georgia,serif;letter-spacing:-.075em;background:linear-gradient(180deg,#fff9df,#f5d68e 38%,#b87936 72%,#fff0c0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px #e6a84d66);opacity:.92}.wish{margin-top:20px;font-size:clamp(12px,2vw,18px);letter-spacing:.35em;color:#f5e7c8;text-shadow:0 0 22px #e7b35b88}.bottom{position:fixed;bottom:clamp(22px,4vh,42px);left:50%;transform:translateX(-50%);display:flex;gap:9px;white-space:nowrap;flex-wrap:wrap;justify-content:center;max-width:96vw}.pill{border:1px solid #d7c18f66;background:#071020aa;backdrop-filter:blur(12px);color:#f1dfb9;border-radius:30px;padding:11px 16px;font-size:11px;letter-spacing:.12em;cursor:pointer}.pill:active{transform:scale(.96)}.hint{position:fixed;bottom:clamp(78px,11vh,112px);left:0;right:0;text-align:center;color:#aeb8ce;font-size:10px;letter-spacing:.15em;pointer-events:none}.signature{position:fixed;right:22px;bottom:19px;color:#f1d49a;font-size:11px;letter-spacing:.25em;text-shadow:0 0 18px #f3c56d88}.intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 55%,#14203b,#060c1d 48%,#02050d);transition:opacity 1s,visibility 1s}.intro.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-inner{text-align:center;padding:24px}.intro-kicker{color:#d9bf85;font-size:10px;letter-spacing:.5em}.intro-title{font:clamp(46px,10vw,100px) Georgia,serif;letter-spacing:.06em;margin:20px 0;color:#f5dfad;text-shadow:0 0 40px #d99c4d66}.intro-copy{font-size:12px;letter-spacing:.2em;color:#b5bfd1;margin-bottom:30px}.enter{border:1px solid #e5c98e;background:linear-gradient(120deg,#9c6937,#f0d49b,#9b6a38);color:#15101a;border-radius:30px;padding:14px 32px;font-size:11px;letter-spacing:.22em;cursor:pointer}.sound{position:fixed;right:18px;top:18px;z-index:2}.countdown{position:fixed;right:18px;top:18px;z-index:2;padding:10px 14px;border:1px solid #d7c18f66;border-radius:14px;background:#071020bb;backdrop-filter:blur(12px);text-align:right;color:#f5dfad;pointer-events:none}.countdown-label{display:block;font-size:9px;letter-spacing:.2em;color:#c4cada;margin-bottom:4px}.countdown strong{font-size:13px;letter-spacing:.08em;font-variant-numeric:tabular-nums}@media(max-width:600px){.countdown{top:12px;right:12px;padding:8px 10px}.countdown strong{font-size:11px}}
 @media(max-width:600px){.top{top:22px}.eyebrow{letter-spacing:.25em}.sub{letter-spacing:.16em}.center{top:46%}.wish{letter-spacing:.18em}.bottom{bottom:48px;gap:6px;max-width:98vw}.pill{padding:9px 10px;font-size:9px}.hint{bottom:105px;font-size:9px;letter-spacing:.07em}.signature{right:13px;bottom:15px;font-size:9px}.year{font-size:clamp(94px,26vw,165px)}.sound{top:12px;right:12px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -15,9 +15,9 @@
 <div class="top"><div class="eyebrow">A NEW BEGINNING · 2027</div><div class="headline">HELLO, NEW YEAR</div><div class="sub">愿每一个期待，都有回响</div></div>
 <div class="center"><div class="year">2027</div><div class="wish">新年快乐 · 万事胜意</div></div>
 <div class="hint">点击 / 轻触夜空 · 点燃属于你的烟花</div>
-<div class="bottom"><button class="pill" id="burst">✦ 点燃烟花</button><button class="pill" id="auto">自动盛典：开</button><button class="pill" id="heart">♥ 心形烟花</button><button class="pill" id="style">弹型：牡丹</button><button class="pill" id="sound">声音：关</button></div>
+<div class="bottom"><button class="pill" id="burst">✦ 点燃烟花</button><button class="pill" id="auto">自动盛典：开</button><button class="pill" id="heart">♥ 心形烟花</button><button class="pill" id="style">弹型：牡丹</button><button class="pill" id="sound">声音：待解锁</button></div>
 <div class="signature">YANGFEI</div>
-<div class="intro" id="intro"><div class="intro-inner"><div class="intro-kicker">A CINEMATIC NEW YEAR EXPERIENCE</div><div class="intro-title">HELLO 2027</div><div class="intro-copy">把旧岁交给星光，把新年交给自己</div><button class="enter" id="enter">进入新年盛典</button></div></div>
+<div class="countdown" id="countdown"><span class="countdown-label">距离 2027</span><strong id="countdownValue">计算中…</strong></div>
 <script type="module">
 import * as THREE from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -32,23 +32,47 @@ const sg=new THREE.BufferGeometry(),sp=new Float32Array(1900*3);for(let i=0;i<19
 const city=new THREE.Group();scene.add(city);const bm=[0x101a30,0x121d35,0x17213a,0x0c172b].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.9,metalness:.12}));
 for(let i=0;i<70;i++){const w=1+Math.random()*2.1,h=2+Math.random()*10,d=1.5+Math.random()*2.2,x=(Math.random()-.5)*62,z=-7-Math.random()*13;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),bm[i%4]);b.position.set(x,h/2-1,z);city.add(b);for(let r=0;r<Math.floor(h/1.2);r++)for(let c=0;c<Math.max(1,Math.floor(w/.48));c++){if(Math.random()>.6)continue;const win=new THREE.Mesh(new THREE.PlaneGeometry(.16,.22),new THREE.MeshBasicMaterial({color:Math.random()>.25?0xf2c879:0x6f9ac4,transparent:true,opacity:.4}));win.position.set(x-w/2+.3+c*.42,-1+.75+r*.95,z+d/2+.01);city.add(win)}}
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,90),new THREE.MeshBasicMaterial({color:0x050b19}));ground.rotation.x=-Math.PI/2;ground.position.set(0,-1.1,-8);scene.add(ground);
-const palette=[0xffd27c,0xffa65e,0xfff0c2,0x9ccfff,0xff7c91,0xc5a1ff,0x9ef0d2],shells=[],bursts=[];const styles=[{id:"peony",name:"牡丹"},{id:"chrysanthemum",name:"菊花"},{id:"willow",name:"金柳"},{id:"ring",name:"环形"},{id:"double",name:"双层"}];let styleIndex=0,auto=true,soundOn=false,lastAuto=0,audioCtx=null;
-function sound(type,style="peony"){if(!soundOn)return;try{audioCtx??=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const t=audioCtx.currentTime;
-if(type==='launch'){
-  // 柔和的升空呼啸：滤波噪声叠加轻微上扬音，不再使用刺耳锯齿波
-  const dur=.72,n=Math.floor(audioCtx.sampleRate*dur),buf=audioCtx.createBuffer(1,n,audioCtx.sampleRate),d=buf.getChannelData(0);
-  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*.22;
-  const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();
-  src.buffer=buf;filter.type='lowpass';filter.frequency.setValueAtTime(420,t);filter.frequency.exponentialRampToValueAtTime(2100,t+.48);filter.frequency.exponentialRampToValueAtTime(650,t+.72);
-  gain.gain.setValueAtTime(.001,t);gain.gain.linearRampToValueAtTime(.045,t+.12);gain.gain.exponentialRampToValueAtTime(.001,t+.72);src.connect(filter).connect(gain).connect(audioCtx.destination);src.start(t);src.stop(t+.73);
-}else{
-  // 柔和的影院式绽放：低频圆润冲击 + 多个清亮泛音 + 缓慢消散的空气感
-  const master=audioCtx.createGain(),dur=style==="willow"?2.5:style==="ring"?1.25:1.7;master.gain.setValueAtTime(.001,t);master.gain.linearRampToValueAtTime(style==="willow"?.12:.15,t+.025);master.gain.exponentialRampToValueAtTime(.001,t+dur);master.connect(audioCtx.destination);
-  const base=(style==="ring"?245:style==="willow"?135:190)+Math.random()*55;
-  [1,1.49,2.01,2.48,3.02].forEach((ratio,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain(),lp=audioCtx.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(base*ratio,t);o.frequency.exponentialRampToValueAtTime(base*ratio*.985,t+1.25);lp.type='lowpass';lp.frequency.value=2200+i*450;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(i===0?.42:.12/(i*.55+1),t+.025+i*.012);g.gain.exponentialRampToValueAtTime(.001,t+1.25+i*.08);o.connect(lp).connect(g).connect(master);o.start(t);o.stop(t+1.5)});
-  // 轻柔的高频星芒，不加入爆竹式白噪声
-  const shimmer=audioCtx.createOscillator(),sg=audioCtx.createGain();shimmer.type='sine';shimmer.frequency.setValueAtTime(1450+Math.random()*500,t);shimmer.frequency.exponentialRampToValueAtTime(620,t+1.1);sg.gain.setValueAtTime(.001,t);sg.gain.linearRampToValueAtTime(.035,t+.06);sg.gain.exponentialRampToValueAtTime(.001,t+1.2);shimmer.connect(sg).connect(master);shimmer.start(t);shimmer.stop(t+1.25);
-}}catch(e){}} 
+const palette=[0xffd27c,0xffa65e,0xfff0c2,0x9ccfff,0xff7c91,0xc5a1ff,0x9ef0d2],shells=[],bursts=[];const styles=[{id:"peony",name:"牡丹"},{id:"chrysanthemum",name:"菊花"},{id:"willow",name:"金柳"},{id:"ring",name:"环形"},{id:"double",name:"双层"}];let styleIndex=0,auto=true,soundOn=true,lastAuto=0,audioCtx=null;
+function sound(type,style="peony"){
+ if(!soundOn)return;
+ try{
+  audioCtx??=new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const t=audioCtx.currentTime,rate=audioCtx.sampleRate;
+  function noiseBurst(start,duration,volume,filterType,low,high,decay){
+   const count=Math.max(1,Math.floor(rate*duration)),buffer=audioCtx.createBuffer(1,count,rate),data=buffer.getChannelData(0);
+   for(let i=0;i<count;i++)data[i]=(Math.random()*2-1)*(0.65+Math.random()*.35);
+   const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();
+   src.buffer=buffer;filter.type=filterType;filter.frequency.setValueAtTime(low,start);if(high)filter.frequency.exponentialRampToValueAtTime(high,start+duration*.7);
+   gain.gain.setValueAtTime(.001,start);gain.gain.linearRampToValueAtTime(volume,start+.008);gain.gain.exponentialRampToValueAtTime(.001,start+decay);
+   src.connect(filter).connect(gain).connect(audioCtx.destination);src.start(start);src.stop(start+duration);
+  }
+  if(type==="launch"){
+   // 发射：由低到高的气流呼啸，叠加很轻的上扬哨音
+   noiseBurst(t,.82,.105,"bandpass",260,1900,.78);
+   const osc=audioCtx.createOscillator(),g=audioCtx.createGain();osc.type="sine";
+   osc.frequency.setValueAtTime(310,t);osc.frequency.exponentialRampToValueAtTime(980,t+.58);osc.frequency.exponentialRampToValueAtTime(520,t+.8);
+   g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.022,t+.35);g.gain.exponentialRampToValueAtTime(.001,t+.82);
+   osc.connect(g).connect(audioCtx.destination);osc.start(t);osc.stop(t+.83);
+  }else{
+   // 爆炸：低频空气冲击 + 密集短促爆裂 + 柔和长尾，不再用一组纯正弦音模拟
+   const tail=style==="willow"?2.8:style==="ring"?1.35:1.9;
+   noiseBurst(t,.48,style==="willow"?.19:.24,"lowpass",95,620,.46);
+   noiseBurst(t+.012,.22,.11,"highpass",1800,7600,.2);
+   const pops=style==="willow"?27:style==="chrysanthemum"?24:18;
+   for(let i=0;i<pops;i++){
+    const at=t+.025+Math.random()*(style==="willow"?.95:.52);
+    noiseBurst(at,.035+Math.random()*.055,.035+Math.random()*.045,"highpass",2400+Math.random()*1800,8500,.07+Math.random()*.08);
+   }
+   noiseBurst(t+.08,tail,.055,"bandpass",420,1500,tail);
+   // 低沉的爆心只做轻微点缀，避免听起来像电子提示音
+   const boom=audioCtx.createOscillator(),bg=audioCtx.createGain();boom.type="sine";
+   boom.frequency.setValueAtTime(style==="willow"?82:105,t);boom.frequency.exponentialRampToValueAtTime(38,t+.34);
+   bg.gain.setValueAtTime(.001,t);bg.gain.linearRampToValueAtTime(.13,t+.012);bg.gain.exponentialRampToValueAtTime(.001,t+.42);
+   boom.connect(bg).connect(audioCtx.destination);boom.start(t);boom.stop(t+.43);
+  }
+ }catch(e){}
+}
 function glowTexture(color){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32),col=new THREE.Color(color);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.15,'rgba('+Math.round(col.r*255)+','+Math.round(col.g*255)+','+Math.round(col.b*255)+',.9)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
 const textures=new Map();function explode(x,y,z,grand=false,heart=false,style="peony"){
  const color=heart?0xff72b7:(style==="willow"?0xffd36b:palette[Math.floor(Math.random()*palette.length)]),n=heart?420:(grand?340:style==="chrysanthemum"?230:180),pos=new Float32Array(n*3),vel=[];
@@ -78,11 +102,11 @@ document.querySelector('#burst').onclick=()=>{for(let i=0;i<4;i++)launch((Math.r
 document.querySelector('#heart').onclick=()=>launch((Math.random()-.5)*8,10+Math.random()*4,false,true);
 document.querySelector("#style").onclick=e=>{styleIndex=(styleIndex+1)%styles.length;e.currentTarget.textContent="弹型："+styles[styleIndex].name;launch((Math.random()-.5)*18,9+Math.random()*8,false,false,styles[styleIndex].id)};
 document.querySelector('#auto').onclick=e=>{auto=!auto;e.currentTarget.textContent='自动盛典：'+(auto?'开':'关')};
-document.querySelector('#sound').onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent='声音：'+(soundOn?'开':'关');if(soundOn){audioCtx??=new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}};
-document.querySelector('#enter').onclick=()=>{document.querySelector('#intro').classList.add('hide');for(let i=0;i<6;i++)setTimeout(randomShow,i*240)};
+document.querySelector('#sound').onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent='声音：'+(soundOn?'开':'关');if(soundOn){audioCtx??=new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}};\ndocument.addEventListener('pointerdown',()=>{if(soundOn){audioCtx??=new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}},{once:true});
+
 let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;stars.rotation.y+=dt*.001;city.position.x=Math.sin(now*.00012)*.2;camera.position.x=Math.sin(now*.00018)*.4;camera.lookAt(0,5,0);if(auto&&now-lastAuto>(innerWidth<700?1500:1050)){randomShow();lastAuto=now}
 for(let i=shells.length-1;i>=0;i--){const s=shells[i];s.t+=dt/s.duration;const t=Math.min(s.t,1),ease=1-Math.pow(1-t,2);s.mesh.position.lerpVectors(s.start,s.end,ease);const a=s.trail.geometry.attributes.position.array;a[0]=s.mesh.position.x;a[1]=s.mesh.position.y;a[2]=s.mesh.position.z;a[3]=s.mesh.position.x;a[4]=s.mesh.position.y-.7;a[5]=s.mesh.position.z;s.trail.geometry.attributes.position.needsUpdate=true;if(t>=1){scene.remove(s.mesh,s.trail);s.mesh.geometry.dispose();s.mesh.material.dispose();s.trail.geometry.dispose();s.trail.material.dispose();explode(s.end.x,s.end.y,s.end.z,s.grand,s.heart,s.style);if(s.grand){setTimeout(()=>explode(s.end.x-2,s.end.y+1,-3,false,false,"chrysanthemum"),150);setTimeout(()=>explode(s.end.x+2,s.end.y-.6,-4,false,false,"willow"),320)}shells.splice(i,1)}}
 for(let i=bursts.length-1;i>=0;i--){const p=bursts[i];p.age+=dt;const a=p.pts.geometry.attributes.position.array;for(let j=0;j<p.vel.length;j++){const v=p.vel[j];v.y-=dt*(p.style==="willow"?1.25:3);v.multiplyScalar(1-dt*(p.style==="willow"?.12:.38));a[j*3]+=v.x*dt;a[j*3+1]+=v.y*dt;a[j*3+2]+=v.z*dt}p.pts.geometry.attributes.position.needsUpdate=true;p.pts.material.opacity=Math.max(0,1-p.age/p.life);if(p.age>p.life){scene.remove(p.pts);p.pts.geometry.dispose();p.pts.material.dispose();bursts.splice(i,1)}}composer.render()}
-requestAnimationFrame(animate);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.35:1.7));renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);bloom.setSize(innerWidth,innerHeight)});
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)auto=false;
+requestAnimationFrame(animate);for(let k=0;k<5;k++)setTimeout(randomShow,k*260);\nfunction updateCountdown(){const target=new Date(2027,0,1,0,0,0).getTime(),left=Math.max(0,target-Date.now()),days=Math.floor(left/86400000),hours=Math.floor(left%86400000/3600000),mins=Math.floor(left%3600000/60000),secs=Math.floor(left%60000/1000);document.querySelector('#countdownValue').textContent=days+'天 '+String(hours).padStart(2,'0')+':'+String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0')}updateCountdown();setInterval(updateCountdown,1000);\naddEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.35:1.7));renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);bloom.setSize(innerWidth,innerHeight)});
+
 </script></body></html>
