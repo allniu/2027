@@ -74,7 +74,8 @@ function launch(x,y,grand=false,heart=false,style="peony"){const start=new THREE
 function fireAt(cx,cy){const rect=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(cx/rect.width*2-1,-cy/rect.height*2+1),camera);const point=new THREE.Vector3();ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,0,1),2.8),point);launch(THREE.MathUtils.clamp(point.x,-18,18),THREE.MathUtils.clamp(point.y,2,19))}
 function randomShow(){const heart=Math.random()<.085,style=styles[Math.floor(Math.random()*styles.length)].id;launch((Math.random()-.5)*30,7+Math.random()*11,Math.random()<.14,heart,style)}
 renderer.domElement.addEventListener('pointerdown',e=>fireAt(e.clientX,e.clientY));
-document.querySelector('#burst').onclick=()=>{for(let i=0;i<4;i++)launch((Math.random()-.5)*22,8+Math.random()*10,i===3)};\ndocument.querySelector('#heart').onclick=()=>launch((Math.random()-.5)*8,10+Math.random()*4,false,true);
+document.querySelector('#burst').onclick=()=>{for(let i=0;i<4;i++)launch((Math.random()-.5)*22,8+Math.random()*10,i===3)};
+document.querySelector('#heart').onclick=()=>launch((Math.random()-.5)*8,10+Math.random()*4,false,true);
 document.querySelector("#style").onclick=e=>{styleIndex=(styleIndex+1)%styles.length;e.currentTarget.textContent="弹型："+styles[styleIndex].name;launch((Math.random()-.5)*18,9+Math.random()*8,false,false,styles[styleIndex].id)};
 document.querySelector('#auto').onclick=e=>{auto=!auto;e.currentTarget.textContent='自动盛典：'+(auto?'开':'关')};
 document.querySelector('#sound').onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent='声音：'+(soundOn?'开':'关');if(soundOn){audioCtx??=new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume()}};
