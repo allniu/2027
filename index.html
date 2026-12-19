@@ -72,28 +72,22 @@ const city=new THREE.Group();scene.add(city);const bm=[0x101a30,0x121d35,0x17213
 for(let i=0;i<70;i++){const w=1+Math.random()*2.1,h=2+Math.random()*10,d=1.5+Math.random()*2.2,x=(Math.random()-.5)*62,z=-7-Math.random()*13;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),bm[i%4]);b.position.set(x,h/2-1,z);city.add(b);for(let r=0;r<Math.floor(h/1.2);r++)for(let c=0;c<Math.max(1,Math.floor(w/.48));c++){if(Math.random()>.6)continue;const win=new THREE.Mesh(new THREE.PlaneGeometry(.16,.22),new THREE.MeshBasicMaterial({color:Math.random()>.25?0xf2c879:0x6f9ac4,transparent:true,opacity:.4}));win.position.set(x-w/2+.3+c*.42,-1+.75+r*.95,z+d/2+.01);city.add(win)}}
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,90),new THREE.MeshBasicMaterial({color:0x050b19}));ground.rotation.x=-Math.PI/2;ground.position.set(0,-1.1,-8);scene.add(ground);
 const palette=[0xffd27c,0xffa65e,0xfff0c2,0x9ccfff,0xff7c91,0xc5a1ff,0x9ef0d2],shells=[],bursts=[];const styles=[{id:"peony",name:"牡丹"},{id:"chrysanthemum",name:"菊花"},{id:"willow",name:"金柳"},{id:"ring",name:"环形"},{id:"double",name:"双层"}];let styleIndex=0,auto=true,soundOn=true,lastAuto=0;
-const fireworkAudioUrl="https://orangefreesounds.com/wp-content/uploads/2026/11/Launching-and-exploding-firework-sound-effect-free-wav.mp3";
-let audioUnlocked=false,lastAudioAt=0,activeAudio=0,audioContext=null,audioGain=null;
+const fireworkAudioUrl="https://orangefreesounds.com/wp-content/uploads/2022/12/Firecrackers-sound.mp3";
+let audioUnlocked=false,lastAudioAt=0,firecrackerAudio=null;
 function unlockFireworkAudio(){
- if(audioUnlocked)return;
- audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
- audioGain=audioGain||audioContext.createGain();audioGain.gain.value=2.4;
- if(!audioGain.connected){audioGain.connect(audioContext.destination)}
- audioContext.resume();
- const probe=new Audio(fireworkAudioUrl);probe.crossOrigin="anonymous";probe.preload="auto";probe.volume=1;
- probe.play().then(()=>{probe.pause();probe.currentTime=0;audioUnlocked=true}).catch(()=>{audioUnlocked=false});
+ if(audioUnlocked||!soundOn)return;
+ if(!firecrackerAudio){
+  firecrackerAudio=new Audio(fireworkAudioUrl);
+  firecrackerAudio.preload="auto";
+  firecrackerAudio.loop=true;
+  firecrackerAudio.volume=1;
+ }
+ firecrackerAudio.play().then(()=>{audioUnlocked=true}).catch(()=>{audioUnlocked=false});
 }
 function sound(type,style="peony"){
- if(!soundOn||!audioUnlocked)return;
- const now=performance.now(),limit=type==="launch"?260:160;
- if(now-lastAudioAt<limit||activeAudio>=5)return;
- lastAudioAt=now;activeAudio++;
- const a=new Audio(fireworkAudioUrl);a.preload="auto";a.volume=1;
- a.playbackRate=type==="launch"?.82+Math.random()*.12:.96+Math.random()*.12;
- try{const source=audioContext.createMediaElementSource(a);source.connect(audioGain)}catch(e){}
- a.onended=()=>{activeAudio=Math.max(0,activeAudio-1)};
- a.onerror=()=>{activeAudio=Math.max(0,activeAudio-1)};
- a.play().catch(()=>{activeAudio=Math.max(0,activeAudio-1)});
+ if(!soundOn)return;
+ if(!audioUnlocked){unlockFireworkAudio();return}
+ if(firecrackerAudio&&firecrackerAudio.paused)firecrackerAudio.play().catch(()=>{audioUnlocked=false});
 }
 function glowTexture(color){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32),col=new THREE.Color(color);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.15,'rgba('+Math.round(col.r*255)+','+Math.round(col.g*255)+','+Math.round(col.b*255)+',.9)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
 const textures=new Map();function explode(x,y,z,grand=false,heart=false,style="peony"){
@@ -124,7 +118,7 @@ document.querySelector('#burst').onclick=()=>{for(let i=0;i<4;i++)launch((Math.r
 document.querySelector('#heart').onclick=()=>launch((Math.random()-.5)*8,10+Math.random()*4,false,true);
 document.querySelector("#style").onclick=e=>{styleIndex=(styleIndex+1)%styles.length;e.currentTarget.textContent="弹型："+styles[styleIndex].name;launch((Math.random()-.5)*18,9+Math.random()*8,false,false,styles[styleIndex].id)};
 document.querySelector('#auto').onclick=e=>{auto=!auto;e.currentTarget.textContent='自动盛典：'+(auto?'开':'关')};
-document.querySelector('#sound').onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent='声音：'+(soundOn?'开':'关');if(soundOn)unlockFireworkAudio()};
+document.querySelector('#sound').onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent='声音：'+(soundOn?'开':'关');if(soundOn)unlockFireworkAudio();else if(firecrackerAudio)firecrackerAudio.pause()};
 document.addEventListener('pointerdown',()=>{if(soundOn)unlockFireworkAudio()},{once:true});document.addEventListener('keydown',()=>{if(soundOn)unlockFireworkAudio()},{once:true});
 
 let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;stars.rotation.y+=dt*.001;
