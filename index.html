@@ -23,7 +23,7 @@
 
 
 
-<div class="bottom"><button class="pill" id="burst">✦ 点燃烟花</button><button class="pill" id="auto">自动盛典：开</button><button class="pill" id="heart">♥ 心形烟花</button><button class="pill" id="style">弹型：随机</button><button class="pill" id="sound">声音：开启声音</button></div>
+<div class="bottom"><button class="pill" id="burst">✦ 点燃烟花</button><button class="pill" id="heart">♥ 心形烟花</button><button class="pill" id="style">弹型：随机</button><button class="pill" id="sound">声音：开启声音</button></div>
 <div class="signature">YANGFEI</div><div class="fortune" id="fortune">黄金万两</div>
 <div class="countdown" id="countdown"><span class="countdown-label">距离 2027</span><strong id="countdownValue">计算中…</strong></div>
 <script type="module">
@@ -81,59 +81,10 @@ function drawGold(x,y,r,a,coin){
  }
  fx.restore();
 }
-function drawGod(x,y,t){
- const mobile=innerWidth<700, bob=Math.sin(t*.0022)*3, wave=Math.sin(t*.006);
- fx.save();fx.translate(x,y+bob);fx.scale(mobile?1.28:1.9,mobile?1.28:1.9);
- // 祥云光轮与流动金色光芒
- const halo=fx.createRadialGradient(0,-48,12,0,-48,118);halo.addColorStop(0,"rgba(255,226,130,.32)");halo.addColorStop(.55,"rgba(255,177,45,.13)");halo.addColorStop(1,"rgba(255,177,45,0)");
- fx.fillStyle=halo;fx.beginPath();fx.arc(0,-48,118,0,Math.PI*2);fx.fill();
- fx.save();fx.translate(0,-48);fx.rotate(t*.00022);fx.strokeStyle="rgba(255,220,130,.65)";fx.lineWidth=2;fx.setLineDash([5,8]);fx.beginPath();fx.arc(0,0,91,0,Math.PI*2);fx.stroke();fx.setLineDash([]);
- for(let i=0;i<12;i++){const a=i*Math.PI/6;fx.fillStyle="#ffe69a";fx.beginPath();fx.arc(Math.cos(a)*91,Math.sin(a)*91,2.4,0,Math.PI*2);fx.fill()}fx.restore();
- // 背后披风与宽袍
- fx.shadowColor="#ffb52e";fx.shadowBlur=22;fx.fillStyle="#8e101b";fx.strokeStyle="#ffd66d";fx.lineWidth=3;
- fx.beginPath();fx.moveTo(-43,-12);fx.quadraticCurveTo(-78,20,-72,92);fx.quadraticCurveTo(0,126,72,92);fx.quadraticCurveTo(78,20,43,-12);fx.closePath();fx.fill();fx.stroke();
- const robe=fx.createLinearGradient(-65,0,65,90);robe.addColorStop(0,"#f04431");robe.addColorStop(.48,"#b80e22");robe.addColorStop(1,"#710b20");fx.fillStyle=robe;
- fx.beginPath();fx.moveTo(-39,-4);fx.quadraticCurveTo(-61,42,-54,91);fx.quadraticCurveTo(0,112,54,91);fx.quadraticCurveTo(61,42,39,-4);fx.closePath();fx.fill();
- // 袍身金色云纹与腰带
- fx.strokeStyle="#f8ce66";fx.lineWidth=2;fx.beginPath();fx.moveTo(-46,42);fx.quadraticCurveTo(-20,29,0,44);fx.quadraticCurveTo(23,58,46,39);fx.stroke();
- fx.fillStyle="#e8aa37";fx.fillRect(-48,62,96,9);fx.strokeStyle="#fff0a5";fx.strokeRect(-48,62,96,9);
- fx.fillStyle="#ffe39a";fx.beginPath();fx.arc(0,66,7,0,Math.PI*2);fx.fill();fx.fillStyle="#a96b16";fx.font="bold 9px serif";fx.textAlign="center";fx.fillText("福",0,69);
- // 左侧挥动手臂
- fx.save();fx.translate(-39,13);fx.rotate(-.55+wave*.23);fx.strokeStyle="#e7ad61";fx.lineWidth=13;fx.lineCap="round";fx.beginPath();fx.moveTo(0,0);fx.quadraticCurveTo(-26,-20,-34,-42);fx.stroke();
- fx.fillStyle="#b90f22";fx.strokeStyle="#ffd66d";fx.lineWidth=2;fx.beginPath();fx.ellipse(-31,-34,13,19,-.5,0,Math.PI*2);fx.fill();fx.stroke();
- fx.fillStyle="#f2c18d";fx.beginPath();fx.arc(-36,-51,8,0,Math.PI*2);fx.fill();fx.restore();
- // 右手托起大元宝
- fx.strokeStyle="#e7ad61";fx.lineWidth=14;fx.lineCap="round";fx.beginPath();fx.moveTo(38,18);fx.quadraticCurveTo(61,2,58,-19);fx.stroke();
- fx.fillStyle="#f1c18b";fx.beginPath();fx.arc(58,-24,9,0,Math.PI*2);fx.fill();
- drawGold(61,-39,24,Math.sin(t*.002)*.08,false);
- // 脸部与耳朵
- fx.shadowBlur=10;fx.fillStyle="#f5c994";fx.beginPath();fx.ellipse(0,-36,34,39,0,0,Math.PI*2);fx.fill();fx.strokeStyle="#b66a35";fx.lineWidth=1.5;fx.stroke();
- fx.fillStyle="#f0b981";fx.beginPath();fx.ellipse(-34,-35,7,11,0,0,Math.PI*2);fx.ellipse(34,-35,7,11,0,0,Math.PI*2);fx.fill();
- // 眉眼与笑容
- fx.strokeStyle="#4a2018";fx.lineWidth=4;fx.lineCap="round";fx.beginPath();fx.moveTo(-22,-48);fx.quadraticCurveTo(-13,-54,-6,-48);fx.moveTo(6,-48);fx.quadraticCurveTo(14,-54,22,-48);fx.stroke();
- fx.fillStyle="#24151a";fx.beginPath();fx.ellipse(-14,-39,3.5,5,0,0,Math.PI*2);fx.ellipse(14,-39,3.5,5,0,0,Math.PI*2);fx.fill();
- fx.strokeStyle="#a34a32";fx.lineWidth=2.5;fx.beginPath();fx.moveTo(-11,-21);fx.quadraticCurveTo(0,-12,11,-21);fx.stroke();
- // 长须、八字胡，随动作轻摆
- fx.save();fx.rotate(Math.sin(t*.002)*.035);fx.fillStyle="#21151a";
- fx.beginPath();fx.moveTo(-8,-16);fx.quadraticCurveTo(-35,-7,-30,19);fx.quadraticCurveTo(-22,34,-13,11);fx.quadraticCurveTo(-8,1,0,0);fx.quadraticCurveTo(8,1,13,11);fx.quadraticCurveTo(22,34,30,19);fx.quadraticCurveTo(35,-7,8,-16);fx.quadraticCurveTo(0,-8,-8,-16);fx.fill();
- fx.beginPath();fx.moveTo(-17,4);fx.quadraticCurveTo(-18,42,0,57);fx.quadraticCurveTo(18,42,17,4);fx.quadraticCurveTo(0,18,-17,4);fx.fill();
- fx.strokeStyle="#b9a5a0";fx.lineWidth=1;for(let j=0;j<5;j++){fx.beginPath();fx.moveTo(-12+j*5,15);fx.quadraticCurveTo(-8+j*4,35,0,48);fx.stroke()}fx.restore();
- // 金冠底座、珠帘与翅冠
- fx.fillStyle="#b90f22";fx.strokeStyle="#ffdc76";fx.lineWidth=3;fx.beginPath();fx.moveTo(-39,-64);fx.lineTo(-31,-91);fx.lineTo(-13,-81);fx.lineTo(0,-112);fx.lineTo(13,-81);fx.lineTo(31,-91);fx.lineTo(39,-64);fx.closePath();fx.fill();fx.stroke();
- const crown=fx.createLinearGradient(-30,-110,30,-65);crown.addColorStop(0,"#fff2a0");crown.addColorStop(.45,"#e9a72b");crown.addColorStop(1,"#9d5312");fx.fillStyle=crown;fx.beginPath();fx.moveTo(-27,-72);fx.lineTo(-18,-96);fx.lineTo(0,-84);fx.lineTo(18,-96);fx.lineTo(27,-72);fx.closePath();fx.fill();fx.stroke();
- fx.fillStyle="#fff0a0";fx.beginPath();fx.arc(0,-106,6,0,Math.PI*2);fx.fill();fx.fillStyle="#ffe8a0";fx.font="bold 13px serif";fx.textAlign="center";fx.fillText("福",0,-78);
- // 头顶红绒球与飘带
- fx.fillStyle="#e21c2b";fx.beginPath();fx.arc(0,-119,8,0,Math.PI*2);fx.fill();fx.strokeStyle="#ffd66d";fx.lineWidth=2;fx.beginPath();fx.moveTo(-28,-68);fx.quadraticCurveTo(-48,-53,-42,-31);fx.moveTo(28,-68);fx.quadraticCurveTo(48,-53,42,-31);fx.stroke();
- // 袍子正面祝福字
- fx.fillStyle="#ffe8a0";fx.font="bold 16px serif";fx.textAlign="center";fx.fillText("招财进宝",0,91);
- // 飞出的金豆与闪光
- for(let i=0;i<7;i++){const a=t*.0018+i* Math.PI*2/7,rr=82+Math.sin(t*.003+i)*8;fx.fillStyle=i%2?"#fff2a2":"#ffc43d";fx.shadowBlur=12;fx.beginPath();fx.arc(Math.cos(a)*rr,Math.sin(a)*rr-22,2.5+(i%3),0,Math.PI*2);fx.fill()}
- fx.restore();
-}
 function drawRedPacket(x,y,r,a){fx.save();fx.translate(x,y);fx.rotate(a);fx.fillStyle="#bd1425";fx.strokeStyle="#ffe29a";fx.lineWidth=1.5;fx.beginPath();fx.roundRect(-r*.72,-r,r*1.44,r*2,4);fx.fill();fx.stroke();fx.fillStyle="#e9a72d";fx.beginPath();fx.moveTo(-r*.72,-r);fx.lineTo(0,-r*.35);fx.lineTo(r*.72,-r);fx.closePath();fx.fill();fx.fillStyle="#ffe8a0";fx.font="bold "+r+"px serif";fx.textAlign="center";fx.textBaseline="middle";fx.fillText("福",0,r*.48);fx.restore()}
 function drawFestiveOverlay(now){fx.clearRect(0,0,fxW,fxH);for(const b of wealthBits){b.y+=b.v/60;b.x+=Math.sin(now*.001+b.a)*.25;if(b.y>fxH+20){b.y=-20;b.x=Math.random()*fxW}if(b.k===2)drawRedPacket(b.x,b.y,b.r*1.45,b.a+(now*.0004));else drawGold(b.x,b.y,b.r,b.a+(now*.0004),b.k===1)}
 for(let i=0;i<2;i++){const x=i?fxW-38:38,y=fxH*.27+Math.sin(now*.001+i)*7;fx.fillStyle="#bd1724";fx.strokeStyle="#ffe09a";fx.lineWidth=2;fx.beginPath();fx.ellipse(x,y,15,21,0,0,Math.PI*2);fx.fill();fx.stroke();fx.fillStyle="#ffe8a0";fx.font="bold 13px serif";fx.textAlign="center";fx.fillText("福",x,y+4)}
-drawGod(fxW-(fxW<700?92:175),fxH-(fxW<700?205:275),now)}
+}
 const host=document.querySelector('#stage'),scene=new THREE.Scene();scene.background=new THREE.Color(0x030713);scene.fog=new THREE.FogExp2(0x050a19,.009);
 const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,300);camera.position.set(0,5,29);camera.lookAt(0,5,0);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.35:1.7));renderer.setSize(innerWidth,innerHeight);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
@@ -157,7 +108,7 @@ let droneMode=0,droneNext=performance.now()+3500;makeDroneFormation("2027");
 const city=new THREE.Group();scene.add(city);const bm=[0x101a30,0x121d35,0x17213a,0x0c172b].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.9,metalness:.12}));
 for(let i=0;i<70;i++){const w=1+Math.random()*2.1,h=2+Math.random()*10,d=1.5+Math.random()*2.2,x=(Math.random()-.5)*62,z=-7-Math.random()*13;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),bm[i%4]);b.position.set(x,h/2-1,z);city.add(b);for(let r=0;r<Math.floor(h/1.2);r++)for(let c=0;c<Math.max(1,Math.floor(w/.48));c++){if(Math.random()>.6)continue;const win=new THREE.Mesh(new THREE.PlaneGeometry(.16,.22),new THREE.MeshBasicMaterial({color:Math.random()>.25?0xf2c879:0x6f9ac4,transparent:true,opacity:.4}));win.position.set(x-w/2+.3+c*.42,-1+.75+r*.95,z+d/2+.01);city.add(win)}}
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,90),new THREE.MeshBasicMaterial({color:0x050b19}));ground.rotation.x=-Math.PI/2;ground.position.set(0,-1.1,-8);scene.add(ground);
-const palette=[0xffd27c,0xffa65e,0xfff0c2,0x9ccfff,0xff7c91,0xc5a1ff,0x9ef0d2],shells=[],bursts=[];const styles=[{id:"peony",name:"牡丹"},{id:"chrysanthemum",name:"菊花"},{id:"willow",name:"金柳"},{id:"ring",name:"环形"},{id:"double",name:"双层"}];let styleIndex=0,auto=true,soundOn=true,lastAuto=0;
+const palette=[0xffd27c,0xffa65e,0xfff0c2,0x9ccfff,0xff7c91,0xc5a1ff,0x9ef0d2],shells=[],bursts=[];const styles=[{id:"peony",name:"牡丹"},{id:"chrysanthemum",name:"菊花"},{id:"willow",name:"金柳"},{id:"ring",name:"环形"},{id:"double",name:"双层"}];let styleIndex=0,soundOn=true,lastAuto=0;
 const fireworkAudioUrl="https://orangefreesounds.com/wp-content/uploads/2022/12/Firecrackers-sound.mp3";
 let audioUnlocked=false,lastAudioAt=0,firecrackerAudio=null;
 function unlockFireworkAudio(){
@@ -203,14 +154,14 @@ renderer.domElement.addEventListener('pointerdown',e=>fireAt(e.clientX,e.clientY
 document.querySelector('#burst').onclick=()=>{for(let i=0;i<4;i++)launch((Math.random()-.5)*22,8+Math.random()*10,i===3)};
 document.querySelector('#heart').onclick=()=>launch((Math.random()-.5)*8,10+Math.random()*4,false,true);
 document.querySelector("#style").onclick=e=>{styleIndex=(styleIndex+1)%styles.length;e.currentTarget.textContent="弹型："+styles[styleIndex].name;launch((Math.random()-.5)*18,9+Math.random()*8,false,false,styles[styleIndex].id)};
-document.querySelector('#auto').onclick=e=>{auto=!auto;e.currentTarget.textContent='自动盛典：'+(auto?'开':'关')};
+
 document.querySelector('#sound').onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent='声音：'+(soundOn?'开':'关');if(soundOn)unlockFireworkAudio();else if(firecrackerAudio)firecrackerAudio.pause()};
 document.addEventListener('pointerdown',()=>{if(soundOn)unlockFireworkAudio()},{once:true});document.addEventListener('keydown',()=>{if(soundOn)unlockFireworkAudio()},{once:true});
 
 let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;stars.rotation.y+=dt*.001;
 if(now>droneNext){droneMode=(droneMode+1)%2;makeDroneFormation(droneMode?"财源广进":"2027");droneNext=now+8500}
 const dp=drones.geometry.attributes.position.array;for(let q=0;q<droneCount;q++){dp[q*3]+=(droneTargets[q*3]-dp[q*3])*Math.min(1,dt*1.8);dp[q*3+1]+=(droneTargets[q*3+1]-dp[q*3+1])*Math.min(1,dt*1.8);dp[q*3+2]+=(droneTargets[q*3+2]-dp[q*3+2])*Math.min(1,dt*1.8)}drones.geometry.attributes.position.needsUpdate=true;drones.material.opacity=.65+Math.sin(now*.004)*.25;
-city.position.x=Math.sin(now*.00012)*.2;camera.position.x=Math.sin(now*.00018)*.4;camera.lookAt(0,5,0);if(auto&&now-lastAuto>(innerWidth<700?850:620)){randomShow();lastAuto=now}
+city.position.x=Math.sin(now*.00012)*.2;camera.position.x=Math.sin(now*.00018)*.4;camera.lookAt(0,5,0);if(now-lastAuto>(innerWidth<700?850:620)){randomShow();lastAuto=now}
 for(let i=shells.length-1;i>=0;i--){const s=shells[i];s.t+=dt/s.duration;const t=Math.min(s.t,1),ease=1-Math.pow(1-t,2);s.mesh.position.lerpVectors(s.start,s.end,ease);const a=s.trail.geometry.attributes.position.array;a[0]=s.mesh.position.x;a[1]=s.mesh.position.y;a[2]=s.mesh.position.z;a[3]=s.mesh.position.x;a[4]=s.mesh.position.y-.7;a[5]=s.mesh.position.z;s.trail.geometry.attributes.position.needsUpdate=true;if(t>=1){scene.remove(s.mesh,s.trail);s.mesh.geometry.dispose();s.mesh.material.dispose();s.trail.geometry.dispose();s.trail.material.dispose();explode(s.end.x,s.end.y,s.end.z,s.grand,s.heart,s.style);if(s.grand){setTimeout(()=>explode(s.end.x-2,s.end.y+1,-3,false,false,"chrysanthemum"),150);setTimeout(()=>explode(s.end.x+2,s.end.y-.6,-4,false,false,"willow"),320)}shells.splice(i,1)}}
 for(let i=bursts.length-1;i>=0;i--){const p=bursts[i];p.age+=dt;const a=p.pts.geometry.attributes.position.array;for(let j=0;j<p.vel.length;j++){const v=p.vel[j];v.y-=dt*(p.style==="willow"?1.25:3);v.multiplyScalar(1-dt*(p.style==="willow"?.12:.38));a[j*3]+=v.x*dt;a[j*3+1]+=v.y*dt;a[j*3+2]+=v.z*dt}p.pts.geometry.attributes.position.needsUpdate=true;p.pts.material.opacity=Math.max(0,1-p.age/p.life);if(p.age>p.life){scene.remove(p.pts);p.pts.geometry.dispose();p.pts.material.dispose();bursts.splice(i,1)}}drawFestiveOverlay(now);composer.render()}
 requestAnimationFrame(animate);
