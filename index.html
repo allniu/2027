@@ -46,7 +46,8 @@
    <label class="fx-option"><input type="checkbox" data-fx="balloons" checked>彩色气球</label>
    <label class="fx-option"><input type="checkbox" data-fx="gold" checked>金元宝·铜钱·福袋</label>
    <label class="fx-option"><input type="checkbox" data-fx="drones" checked>无人机灯光编队</label>
-   <label class="fx-option"><input type="checkbox" data-fx="digits" checked>数字翻牌·滚动</label>
+   <label class="fx-option"><input type="checkbox" data-fx="flip" checked>数字翻牌</label>
+   <label class="fx-option"><input type="checkbox" data-fx="roll" checked>数字滚动</label>
    <label class="fx-option"><input type="checkbox" data-fx="decode" checked>文字乱码解码</label>
    <label class="fx-option"><input type="checkbox" data-fx="countdown" checked>新年倒计时</label>
   </div>
@@ -63,7 +64,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const festiveCanvas=document.querySelector("#festiveFX"),fx=festiveCanvas.getContext("2d");
 let fxW=0,fxH=0,wealthBits=[],confettiBits=[],balloons=[];
-const effectOn={fireworks:true,heart:true,confetti:true,balloons:true,gold:true,drones:true,digits:true,decode:true,countdown:true};
+const effectOn={fireworks:true,heart:true,confetti:true,balloons:true,gold:true,drones:true,flip:true,roll:true,decode:true,countdown:true};
 function resizeFestive(){fxW=innerWidth;fxH=innerHeight;const d=Math.min(devicePixelRatio||1,1.5);festiveCanvas.width=fxW*d;festiveCanvas.height=fxH*d;fx.setTransform(d,0,0,d,0,0);wealthBits=[];for(let i=0;i<(fxW<700?20:38);i++)wealthBits.push({x:Math.random()*fxW,y:Math.random()*fxH,v:20+Math.random()*55,r:4+Math.random()*5,a:Math.random()*6.28,k:Math.random()<.68?0:(Math.random()<.72?1:2)});confettiBits=[];for(let i=0;i<(fxW<700?85:170);i++)confettiBits.push({x:Math.random()*fxW,y:Math.random()*fxH,v:35+Math.random()*95,w:3+Math.random()*5,h:5+Math.random()*8,a:Math.random()*6.28,spin:(Math.random()-.5)*4,hue:Math.random()*360});balloons=[];for(let i=0;i<(fxW<700?7:13);i++)balloons.push({x:Math.random()*fxW,y:fxH+Math.random()*fxH,r:13+Math.random()*13,v:12+Math.random()*23,sway:Math.random()*6.28,hue:[345,8,42,195,275][i%5]})}
 resizeFestive();addEventListener("resize",resizeFestive);
 function drawGold(x,y,r,a,coin){
@@ -191,7 +192,7 @@ document.addEventListener('pointerdown',()=>{if(soundOn)unlockFireworkAudio()},{
 
 const fxPanel=document.querySelector("#fxPanel");
 document.querySelector("#fxCollapse").onclick=()=>{fxPanel.classList.toggle("closed");document.querySelector("#fxCollapse").textContent=fxPanel.classList.contains("closed")?"展开":"收起"};
-document.querySelectorAll("[data-fx]").forEach(input=>{input.addEventListener("change",()=>{effectOn[input.dataset.fx]=input.checked;if(input.dataset.fx==="countdown")document.querySelector("#countdown").style.display=input.checked?"block":"none";if(input.dataset.fx==="digits"&&!input.checked)yearDisplay.classList.remove("flip","roll");if(input.dataset.fx==="drones")drones.visible=input.checked;if(input.dataset.fx==="heart"&&!input.checked){/* heart launch button remains inactive until re-enabled */}})});
+document.querySelectorAll("[data-fx]").forEach(input=>{input.addEventListener("change",()=>{effectOn[input.dataset.fx]=input.checked;if(input.dataset.fx==="countdown")document.querySelector("#countdown").style.display=input.checked?"block":"none";if(input.dataset.fx==="flip"||input.dataset.fx==="roll"){if(!effectOn.flip&&!effectOn.roll)yearDisplay.classList.remove("flip","roll");}if(input.dataset.fx==="drones")drones.visible=input.checked;if(input.dataset.fx==="heart"&&!input.checked){/* heart launch button remains inactive until re-enabled */}})});
 document.querySelector("#fxAll").onclick=()=>{document.querySelectorAll("[data-fx]").forEach(input=>{input.checked=true;effectOn[input.dataset.fx]=true});document.querySelector("#countdown").style.display="block";drones.visible=true};
 document.querySelector("#fxNone").onclick=()=>{document.querySelectorAll("[data-fx]").forEach(input=>{input.checked=false;effectOn[input.dataset.fx]=false});document.querySelector("#countdown").style.display="none";drones.visible=false};
 
@@ -207,7 +208,7 @@ const fortuneEl=document.querySelector("#fortune");function showFortune(){fortun
 for(let k=0;k<14;k++)setTimeout(()=>{randomShow();if(k%3===0)randomShow()},k*170);
 
 function updateCountdown(){const target=new Date(2027,0,1,0,0,0).getTime(),left=Math.max(0,target-Date.now()),days=Math.floor(left/86400000),hours=Math.floor(left%86400000/3600000),mins=Math.floor(left%3600000/60000),secs=Math.floor(left%60000/1000);const el=document.querySelector("#countdownValue");document.querySelector("#countdown").style.display=effectOn.countdown?"block":"none";el.textContent=left===0?"2027 · 新年快乐":days+"天 "+String(hours).padStart(2,"0")+":"+String(mins).padStart(2,"0")+":"+String(secs).padStart(2,"0")}updateCountdown();setInterval(updateCountdown,1000);
-const yearDisplay=document.querySelector("#yearDisplay");let yearMotion=0;setInterval(()=>{if(!effectOn.digits)return;yearDisplay.classList.remove("flip","roll");void yearDisplay.offsetWidth;yearDisplay.classList.add(yearMotion++%2?"roll":"flip")},7200);
+const yearDisplay=document.querySelector("#yearDisplay");let yearMotion=0;setInterval(()=>{yearDisplay.classList.remove("flip","roll");if(effectOn.flip&&effectOn.roll){void yearDisplay.offsetWidth;yearDisplay.classList.add(yearMotion++%2?"roll":"flip")}else if(effectOn.flip){void yearDisplay.offsetWidth;yearDisplay.classList.add("flip")}else if(effectOn.roll){void yearDisplay.offsetWidth;yearDisplay.classList.add("roll")}},7200);
 function decodeText(el){const finalText=el.dataset.final||el.textContent;el.dataset.final=finalText;const chars="01/\\<>#$%&*";let frame=0;const total=22;const timer=setInterval(()=>{el.textContent=finalText.split("").map((ch,i)=>ch===" "||i<frame/total*finalText.length?ch:chars[Math.floor(Math.random()*chars.length)]).join("");if(++frame>total){el.textContent=finalText;clearInterval(timer)}},38)}setTimeout(()=>{if(effectOn.decode)decodeText(document.querySelector(".headline"))},900);setTimeout(()=>{if(effectOn.decode)decodeText(document.querySelector(".wish"))},1700);\naddEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.35:1.7));renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);bloom.setSize(innerWidth,innerHeight)});
 
 </script></body></html>
