@@ -56,159 +56,48 @@
 </section>
 <div class="signature">YANGFEI</div><div class="fortune" id="fortune">黄金万两</div><div class="countdown" id="countdown"><span class="countdown-label">迎接 2027 · 倒计时</span><strong id="countdownValue">正在计算…</strong></div>
 
-<script type="module">
-import * as THREE from 'three';
-import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
-import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
-import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-const festiveCanvas=document.querySelector("#festiveFX"),fx=festiveCanvas.getContext("2d");
-let fxW=0,fxH=0,wealthBits=[],confettiBits=[],balloons=[];
-const effectOn={fireworks:true,heart:true,confetti:true,balloons:true,gold:true,drones:true,flip:true,roll:true,decode:true,countdown:true};
-function resizeFestive(){fxW=innerWidth;fxH=innerHeight;const d=Math.min(devicePixelRatio||1,1.5);festiveCanvas.width=fxW*d;festiveCanvas.height=fxH*d;fx.setTransform(d,0,0,d,0,0);wealthBits=[];for(let i=0;i<(fxW<700?20:38);i++)wealthBits.push({x:Math.random()*fxW,y:Math.random()*fxH,v:20+Math.random()*55,r:4+Math.random()*5,a:Math.random()*6.28,k:Math.random()<.68?0:(Math.random()<.72?1:2)});confettiBits=[];for(let i=0;i<(fxW<700?85:170);i++)confettiBits.push({x:Math.random()*fxW,y:Math.random()*fxH,v:35+Math.random()*95,w:3+Math.random()*5,h:5+Math.random()*8,a:Math.random()*6.28,spin:(Math.random()-.5)*4,hue:Math.random()*360});balloons=[];for(let i=0;i<(fxW<700?7:13);i++)balloons.push({x:Math.random()*fxW,y:fxH+Math.random()*fxH,r:13+Math.random()*13,v:12+Math.random()*23,sway:Math.random()*6.28,hue:[345,8,42,195,275][i%5]})}
-resizeFestive();addEventListener("resize",resizeFestive);
-function drawGold(x,y,r,a,coin){
- fx.save();fx.translate(x,y);fx.rotate(a);
- if(coin){
-  // 老式方孔铜钱：厚重铜边、磨损包浆、双层浮雕与方孔
-  fx.save();fx.scale(1,.82);
-  fx.shadowColor="rgba(0,0,0,.55)";fx.shadowBlur=Math.max(2,r*.35);fx.shadowOffsetY=r*.18;
-  const edge=fx.createLinearGradient(-r,-r,r,r);edge.addColorStop(0,"#4d2811");edge.addColorStop(.22,"#d68a35");edge.addColorStop(.48,"#6c3a19");edge.addColorStop(.76,"#e5a84d");edge.addColorStop(1,"#3b2115");
-  fx.fillStyle=edge;fx.beginPath();fx.arc(0,0,r,0,Math.PI*2);fx.fill();
-  fx.shadowBlur=0;fx.shadowOffsetY=0;
-  const face=fx.createRadialGradient(-r*.3,-r*.38,r*.08,0,0,r);face.addColorStop(0,"#f4c779");face.addColorStop(.42,"#bd7834");face.addColorStop(.78,"#80502a");face.addColorStop(1,"#3c291c");
-  fx.fillStyle=face;fx.beginPath();fx.arc(0,0,r*.84,0,Math.PI*2);fx.fill();
-  fx.strokeStyle="#f2c477";fx.lineWidth=Math.max(1,r*.09);fx.beginPath();fx.arc(0,0,r*.72,0,Math.PI*2);fx.stroke();
-  fx.strokeStyle="rgba(54,31,18,.8)";fx.lineWidth=Math.max(.7,r*.045);fx.beginPath();fx.arc(0,0,r*.59,0,Math.PI*2);fx.stroke();
-  // 方孔压暗并带内侧金属倒角
-  const h=r*.29;fx.fillStyle="#211a13";fx.fillRect(-h,-h,h*2,h*2);
-  fx.strokeStyle="#f4c77c";fx.lineWidth=Math.max(1,r*.07);fx.strokeRect(-h,-h,h*2,h*2);
-  fx.strokeStyle="rgba(255,224,157,.65)";fx.lineWidth=Math.max(.6,r*.025);fx.strokeRect(-h*.72,-h*.72,h*1.44,h*1.44);
-  fx.fillStyle="#f6d18b";fx.font="bold "+Math.max(7,r*.36)+"px serif";fx.textAlign="center";fx.textBaseline="middle";
-  fx.fillText("通",0,-r*.49);fx.fillText("宝",0,r*.49);fx.fillText("元",-r*.49,0);fx.fillText("年",r*.49,0);
-  // 局部高光与古铜斑驳
-  fx.strokeStyle="rgba(255,237,183,.72)";fx.lineWidth=Math.max(.8,r*.035);fx.beginPath();fx.arc(0,0,r*.9,Math.PI*1.08,Math.PI*1.72);fx.stroke();
-  for(let i=0;i<5;i++){const q=(i*2.17+1)*r*.53;fx.fillStyle=i%2?"rgba(47,29,18,.22)":"rgba(255,220,150,.2)";fx.beginPath();fx.arc(Math.cos(i*2.4)*q,Math.sin(i*2.4)*q,Math.max(.5,r*.035),0,Math.PI*2);fx.fill()}
-  fx.restore();
- }else{
-  // 立体金元宝：厚实底腹、翻卷两翼、内凹金槽与高光金边
-  fx.shadowColor="rgba(255,177,37,.7)";fx.shadowBlur=Math.max(4,r*.65);fx.shadowOffsetY=r*.16;
-  const body=fx.createLinearGradient(-r,-r*.55,r,r*.75);body.addColorStop(0,"#fff5bd");body.addColorStop(.16,"#ffdf72");body.addColorStop(.38,"#e9a52b");body.addColorStop(.58,"#a85b12");body.addColorStop(.76,"#ffd45a");body.addColorStop(1,"#8b470b");
-  fx.fillStyle=body;fx.strokeStyle="#fff0a2";fx.lineWidth=Math.max(1,r*.09);
-  fx.beginPath();fx.moveTo(-r*.94,-r*.18);fx.quadraticCurveTo(-r*1.08,-r*.82,-r*.55,-r*.7);fx.quadraticCurveTo(-r*.16,-r*.57,0,-r*.28);fx.quadraticCurveTo(r*.16,-r*.57,r*.55,-r*.7);fx.quadraticCurveTo(r*1.08,-r*.82,r*.94,-r*.18);fx.quadraticCurveTo(r*.83,r*.55,r*.48,r*.69);fx.quadraticCurveTo(0,r*.94,-r*.48,r*.69);fx.quadraticCurveTo(-r*.83,r*.55,-r*.94,-r*.18);fx.closePath();fx.fill();fx.stroke();
-  fx.shadowBlur=0;fx.shadowOffsetY=0;
-  // 两侧卷起的金翅
-  const wing=fx.createLinearGradient(0,-r*.8,0,r*.15);wing.addColorStop(0,"#fff8cf");wing.addColorStop(.38,"#f7c34d");wing.addColorStop(.72,"#b66a13");wing.addColorStop(1,"#ffe18a");
-  fx.fillStyle=wing;fx.beginPath();fx.ellipse(-r*.66,-r*.38,r*.31,r*.24,-.38,0,Math.PI*2);fx.ellipse(r*.66,-r*.38,r*.31,r*.24,.38,0,Math.PI*2);fx.fill();
-  // 元宝内凹的碗口，暗金底衬出厚度
-  const bowl=fx.createLinearGradient(0,-r*.55,0,r*.12);bowl.addColorStop(0,"#fff0a3");bowl.addColorStop(.24,"#b87517");bowl.addColorStop(.7,"#70400e");bowl.addColorStop(1,"#e6a52b");
-  fx.fillStyle=bowl;fx.beginPath();fx.ellipse(0,-r*.28,r*.53,r*.2,0,0,Math.PI*2);fx.fill();
-  fx.strokeStyle="#fff4b4";fx.lineWidth=Math.max(1,r*.07);fx.beginPath();fx.ellipse(0,-r*.3,r*.55,r*.2,0,Math.PI*1.05,Math.PI*1.95);fx.stroke();
-  // 正面柔亮反光带和錾刻纹
-  const shine=fx.createLinearGradient(-r*.7,0,r*.7,0);shine.addColorStop(0,"rgba(255,255,220,0)");shine.addColorStop(.28,"rgba(255,255,222,.72)");shine.addColorStop(.52,"rgba(255,247,190,.18)");shine.addColorStop(1,"rgba(255,255,220,0)");
-  fx.fillStyle=shine;fx.beginPath();fx.ellipse(-r*.23,r*.12,r*.13,r*.39,-.2,0,Math.PI*2);fx.fill();
-  fx.fillStyle="#fff0a5";fx.font="bold "+Math.max(7,r*.32)+"px serif";fx.textAlign="center";fx.textBaseline="middle";fx.shadowColor="#8b4b0b";fx.shadowBlur=2;fx.fillText("元宝",0,r*.35);
-  fx.strokeStyle="rgba(255,241,174,.75)";fx.lineWidth=Math.max(.7,r*.035);fx.beginPath();fx.moveTo(-r*.53,r*.43);fx.quadraticCurveTo(0,r*.75,r*.53,r*.43);fx.stroke();
- }
- fx.restore();
-}
-function drawRedPacket(x,y,r,a){fx.save();fx.translate(x,y);fx.rotate(a);fx.fillStyle="#bd1425";fx.strokeStyle="#ffe29a";fx.lineWidth=1.5;fx.beginPath();fx.roundRect(-r*.72,-r,r*1.44,r*2,4);fx.fill();fx.stroke();fx.fillStyle="#e9a72d";fx.beginPath();fx.moveTo(-r*.72,-r);fx.lineTo(0,-r*.35);fx.lineTo(r*.72,-r);fx.closePath();fx.fill();fx.fillStyle="#ffe8a0";fx.font="bold "+r+"px serif";fx.textAlign="center";fx.textBaseline="middle";fx.fillText("福",0,r*.48);fx.restore()}
-function drawFestiveOverlay(now){fx.clearRect(0,0,fxW,fxH);if(effectOn.gold)for(const b of wealthBits){b.y+=b.v/60;b.x+=Math.sin(now*.001+b.a)*.25;if(b.y>fxH+20){b.y=-20;b.x=Math.random()*fxW}if(b.k===2)drawRedPacket(b.x,b.y,b.r*1.45,b.a+(now*.0004));else drawGold(b.x,b.y,b.r,b.a+(now*.0004),b.k===1)}
-if(effectOn.confetti)for(const c of confettiBits){c.y+=c.v/60;c.x+=Math.sin(now*.002+c.a)*.55;c.a+=c.spin*.012;if(c.y>fxH+15){c.y=-15;c.x=Math.random()*fxW}fx.save();fx.translate(c.x,c.y);fx.rotate(c.a);fx.fillStyle=`hsla(${c.hue},92%,68%,.88)`;fx.fillRect(-c.w/2,-c.h/2,c.w,c.h);fx.restore()}if(effectOn.balloons)for(const b of balloons){b.y-=b.v/60;b.x+=Math.sin(now*.0008+b.sway)*.45;if(b.y<-b.r*3){b.y=fxH+b.r*2;b.x=Math.random()*fxW}fx.save();fx.translate(b.x+Math.sin(now*.0007+b.sway)*9,b.y);fx.fillStyle=`hsla(${b.hue},82%,62%,.82)`;fx.strokeStyle="rgba(255,239,205,.55)";fx.lineWidth=1;fx.beginPath();fx.ellipse(0,0,b.r*.78,b.r,0,0,Math.PI*2);fx.fill();fx.stroke();fx.beginPath();fx.moveTo(0,b.r);fx.quadraticCurveTo(5,b.r*1.65,-2,b.r*2.4);fx.stroke();fx.fillStyle="rgba(255,255,255,.45)";fx.beginPath();fx.ellipse(-b.r*.25,-b.r*.38,b.r*.13,b.r*.25,-.35,0,Math.PI*2);fx.fill();fx.restore()}if(effectOn.gold)for(let i=0;i<2;i++){const x=i?fxW-38:38,y=fxH*.27+Math.sin(now*.001+i)*7;fx.fillStyle="#bd1724";fx.strokeStyle="#ffe09a";fx.lineWidth=2;fx.beginPath();fx.ellipse(x,y,15,21,0,0,Math.PI*2);fx.fill();fx.stroke();fx.fillStyle="#ffe8a0";fx.font="bold 13px serif";fx.textAlign="center";fx.fillText("福",x,y+4)}
-}
-const host=document.querySelector('#stage'),scene=new THREE.Scene();scene.background=new THREE.Color(0x030713);scene.fog=new THREE.FogExp2(0x050a19,.009);
-const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,300);camera.position.set(0,5,29);camera.lookAt(0,5,0);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.35:1.7));renderer.setSize(innerWidth,innerHeight);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
-const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.25,.65,.12);composer.addPass(bloom);
-scene.add(new THREE.AmbientLight(0x7185b8,.5));const moon=new THREE.PointLight(0x8eabef,30,100);moon.position.set(-12,18,-12);scene.add(moon);
-const sg=new THREE.BufferGeometry(),sp=new Float32Array(1900*3);for(let i=0;i<1900;i++){sp[i*3]=(Math.random()-.5)*150;sp[i*3+1]=Math.random()*75-2;sp[i*3+2]=-35-Math.random()*100}sg.setAttribute('position',new THREE.BufferAttribute(sp,3));const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xb9c9ef,size:.16,transparent:true,opacity:.8}));scene.add(stars);
-// 无人机灯光编队：用真实点阵组成祝福文字，循环切换“2027 / 财源广进”
-const droneCanvas=document.createElement('canvas'),droneCtx=droneCanvas.getContext('2d');droneCanvas.width=900;droneCanvas.height=240;
-const droneGeo=new THREE.BufferGeometry(),droneCount=520,dronePos=new Float32Array(droneCount*3),droneTargets=new Float32Array(droneCount*3),droneSeeds=[];
-function makeDroneFormation(label){
- droneCtx.clearRect(0,0,900,240);droneCtx.fillStyle="#fff";droneCtx.textAlign="center";droneCtx.textBaseline="middle";droneCtx.font=label==="2027"?"bold 190px Georgia":"bold 138px sans-serif";droneCtx.fillText(label,450,120);
- const pix=droneCtx.getImageData(0,0,900,240).data,spots=[];
- for(let y=12;y<228;y+=5)for(let x=10;x<890;x+=5)if(pix[(y*900+x)*4+3]>100)spots.push([((x-450)/900)*25,((120-y)/240)*8+10]);
- for(let i=0;i<droneCount;i++){const p=spots[Math.floor(Math.random()*spots.length)]||[0,8];droneTargets[i*3]=p[0];droneTargets[i*3+1]=p[1];droneTargets[i*3+2]=-5;droneSeeds[i]=Math.random()*Math.PI*2}
-}
-for(let i=0;i<droneCount;i++){dronePos[i*3]=(Math.random()-.5)*38;dronePos[i*3+1]=Math.random()*18+3;dronePos[i*3+2]=-6;droneSeeds[i]=Math.random()*Math.PI*2}
-droneGeo.setAttribute('position',new THREE.BufferAttribute(dronePos,3));
-const drones=new THREE.Points(droneGeo,new THREE.PointsMaterial({color:0xffe6a1,size:.22,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(drones);
-let droneMode=0,droneNext=performance.now()+3500;makeDroneFormation("2027");
-
-const city=new THREE.Group();scene.add(city);const bm=[0x101a30,0x121d35,0x17213a,0x0c172b].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.9,metalness:.12}));
-for(let i=0;i<70;i++){const w=1+Math.random()*2.1,h=2+Math.random()*10,d=1.5+Math.random()*2.2,x=(Math.random()-.5)*62,z=-7-Math.random()*13;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),bm[i%4]);b.position.set(x,h/2-1,z);city.add(b);for(let r=0;r<Math.floor(h/1.2);r++)for(let c=0;c<Math.max(1,Math.floor(w/.48));c++){if(Math.random()>.6)continue;const win=new THREE.Mesh(new THREE.PlaneGeometry(.16,.22),new THREE.MeshBasicMaterial({color:Math.random()>.25?0xf2c879:0x6f9ac4,transparent:true,opacity:.4}));win.position.set(x-w/2+.3+c*.42,-1+.75+r*.95,z+d/2+.01);city.add(win)}}
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,90),new THREE.MeshBasicMaterial({color:0x050b19}));ground.rotation.x=-Math.PI/2;ground.position.set(0,-1.1,-8);scene.add(ground);
-const palette=[0xffd27c,0xffa65e,0xfff0c2,0x9ccfff,0xff7c91,0xc5a1ff,0x9ef0d2],shells=[],bursts=[];const styles=[{id:"peony",name:"牡丹"},{id:"chrysanthemum",name:"菊花"},{id:"willow",name:"金柳"},{id:"ring",name:"环形"},{id:"double",name:"双层"}];let styleIndex=0,soundOn=true,lastAuto=0;
-const fireworkAudioUrl="https://orangefreesounds.com/wp-content/uploads/2022/12/Firecrackers-sound.mp3";
-let audioUnlocked=false,lastAudioAt=0,firecrackerAudio=null;
-function unlockFireworkAudio(){
- if(audioUnlocked||!soundOn)return;
- if(!firecrackerAudio){
-  firecrackerAudio=new Audio(fireworkAudioUrl);
-  firecrackerAudio.preload="auto";
-  firecrackerAudio.loop=true;
-  firecrackerAudio.volume=1;
- }
- firecrackerAudio.play().then(()=>{audioUnlocked=true}).catch(()=>{audioUnlocked=false});
-}
-function sound(type,style="peony"){
- if(!soundOn)return;
- if(!audioUnlocked){unlockFireworkAudio();return}
- if(firecrackerAudio&&firecrackerAudio.paused)firecrackerAudio.play().catch(()=>{audioUnlocked=false});
-}
-function glowTexture(color){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32),col=new THREE.Color(color);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.15,'rgba('+Math.round(col.r*255)+','+Math.round(col.g*255)+','+Math.round(col.b*255)+',.9)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)}
-const textures=new Map();function explode(x,y,z,grand=false,heart=false,style="peony"){
- const color=heart?0xff72b7:(style==="willow"?0xffd36b:palette[Math.floor(Math.random()*palette.length)]),n=heart?420:(grand?340:style==="chrysanthemum"?230:180),pos=new Float32Array(n*3),vel=[];
- for(let i=0;i<n;i++){
-  let v;
-  if(heart){
-   // 心形烟花：沿经典心形曲线取样，再向内部填充，形成完整的发光轮廓与粒子面
-   const a=Math.random()*Math.PI*2,fill=.35+Math.sqrt(Math.random())*.65;
-   const hx=16*Math.pow(Math.sin(a),3),hy=13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a);
-   v=new THREE.Vector3(hx/16*fill,hy/16*fill,(Math.random()-.5)*.22).multiplyScalar(7.2+Math.random()*1.1);
-   v.x+=(Math.random()-.5)*.28;v.y+=(Math.random()-.5)*.28;
-  }else if(style==="ring"){const a=Math.random()*Math.PI*2;v=new THREE.Vector3(Math.cos(a),Math.sin(a),(Math.random()-.5)*.12).multiplyScalar(7.2+Math.random()*1.2)}
-  else if(style==="willow"){v=new THREE.Vector3().randomDirection().multiplyScalar(5.2+Math.random()*3.4);v.y=Math.abs(v.y)*.45+.5}
-  else if(style==="double"){v=new THREE.Vector3().randomDirection().multiplyScalar((i%2?5.1:8.4)+Math.random()*1.2)}
-  else v=new THREE.Vector3().randomDirection().multiplyScalar((grand?7:5)+Math.random()*5);
-  vel.push(v);pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z;
- }
- const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
- const tex=textures.get(color)||textures.set(color,glowTexture(color)).get(color),mat=new THREE.PointsMaterial({color,size:heart?.17:(grand?.2:.16),map:tex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
- const pts=new THREE.Points(geo,mat);scene.add(pts);bursts.push({pts,vel,age:0,life:heart?3.2:(style==="willow"?4.1:grand?3.1:2.7),heart,style});sound("burst",style)
-}
-function launch(x,y,grand=false,heart=false,style="peony"){const start=new THREE.Vector3(x,-1,0),end=new THREE.Vector3(x*.65,y,-2-Math.random()*3),mesh=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),new THREE.MeshBasicMaterial({color:heart?0xff8fc8:0xffe3a2}));mesh.position.copy(start);scene.add(mesh);const trail=new THREE.Line(new THREE.BufferGeometry().setFromPoints([start,start]),new THREE.LineBasicMaterial({color:heart?0xff8fc8:0xf9d28b,transparent:true,opacity:.8}));scene.add(trail);shells.push({mesh,trail,start,end,t:0,duration:.75+Math.random()*.3,grand,heart,style:heart?"heart":style});sound('launch')}
-function fireAt(cx,cy){const rect=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(cx/rect.width*2-1,-cy/rect.height*2+1),camera);const point=new THREE.Vector3();ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,0,1),2.8),point);launch(THREE.MathUtils.clamp(point.x,-18,18),THREE.MathUtils.clamp(point.y,2,19))}
-function randomShow(){if(!effectOn.fireworks)return;const heart=effectOn.heart&&Math.random()<.16,style=styles[Math.floor(Math.random()*styles.length)].id;launch((Math.random()-.5)*30,7+Math.random()*11,Math.random()<.14,heart,style)}
-renderer.domElement.addEventListener('pointerdown',e=>fireAt(e.clientX,e.clientY));
-document.querySelector('#burst').onclick=()=>{for(let i=0;i<4;i++)launch((Math.random()-.5)*22,8+Math.random()*10,i===3)};
-document.querySelector('#heart').onclick=()=>launch((Math.random()-.5)*8,10+Math.random()*4,false,true);
-document.querySelector("#style").onclick=e=>{styleIndex=(styleIndex+1)%styles.length;e.currentTarget.textContent="弹型："+styles[styleIndex].name;launch((Math.random()-.5)*18,9+Math.random()*8,false,false,styles[styleIndex].id)};
-
-document.querySelector('#sound').onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent='声音：'+(soundOn?'开':'关');if(soundOn)unlockFireworkAudio();else if(firecrackerAudio)firecrackerAudio.pause()};
-document.addEventListener('pointerdown',()=>{if(soundOn)unlockFireworkAudio()},{once:true});document.addEventListener('keydown',()=>{if(soundOn)unlockFireworkAudio()},{once:true});
-
-
-const fxPanel=document.querySelector("#fxPanel");
-document.querySelector("#fxCollapse").onclick=()=>{fxPanel.classList.toggle("closed");document.querySelector("#fxCollapse").textContent=fxPanel.classList.contains("closed")?"展开":"收起"};
-document.querySelectorAll("[data-fx]").forEach(input=>{input.addEventListener("change",()=>{effectOn[input.dataset.fx]=input.checked;if(input.dataset.fx==="countdown")document.querySelector("#countdown").style.display=input.checked?"block":"none";if(input.dataset.fx==="flip"||input.dataset.fx==="roll"){if(!effectOn.flip&&!effectOn.roll)yearDisplay.classList.remove("flip","roll");}if(input.dataset.fx==="drones")drones.visible=input.checked;if(input.dataset.fx==="heart"&&!input.checked){/* heart launch button remains inactive until re-enabled */}})});
-document.querySelector("#fxAll").onclick=()=>{document.querySelectorAll("[data-fx]").forEach(input=>{input.checked=true;effectOn[input.dataset.fx]=true});document.querySelector("#countdown").style.display="block";drones.visible=true};
-document.querySelector("#fxNone").onclick=()=>{document.querySelectorAll("[data-fx]").forEach(input=>{input.checked=false;effectOn[input.dataset.fx]=false});document.querySelector("#countdown").style.display="none";drones.visible=false};
-
-let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;stars.rotation.y+=dt*.001;
-if(now>droneNext){droneMode=(droneMode+1)%2;makeDroneFormation(droneMode?"财源广进":"2027");droneNext=now+8500}
-const dp=drones.geometry.attributes.position.array;for(let q=0;q<droneCount;q++){dp[q*3]+=(droneTargets[q*3]-dp[q*3])*Math.min(1,dt*1.8);dp[q*3+1]+=(droneTargets[q*3+1]-dp[q*3+1])*Math.min(1,dt*1.8);dp[q*3+2]+=(droneTargets[q*3+2]-dp[q*3+2])*Math.min(1,dt*1.8)}drones.geometry.attributes.position.needsUpdate=true;drones.visible=effectOn.drones;drones.material.opacity=.65+Math.sin(now*.004)*.25;
-city.position.x=Math.sin(now*.00012)*.2;camera.position.x=Math.sin(now*.00018)*.4;camera.lookAt(0,5,0);if(effectOn.fireworks&&now-lastAuto>(innerWidth<700?850:620)){randomShow();lastAuto=now}
-for(let i=shells.length-1;i>=0;i--){const s=shells[i];s.t+=dt/s.duration;const t=Math.min(s.t,1),ease=1-Math.pow(1-t,2);s.mesh.position.lerpVectors(s.start,s.end,ease);const a=s.trail.geometry.attributes.position.array;a[0]=s.mesh.position.x;a[1]=s.mesh.position.y;a[2]=s.mesh.position.z;a[3]=s.mesh.position.x;a[4]=s.mesh.position.y-.7;a[5]=s.mesh.position.z;s.trail.geometry.attributes.position.needsUpdate=true;if(t>=1){scene.remove(s.mesh,s.trail);s.mesh.geometry.dispose();s.mesh.material.dispose();s.trail.geometry.dispose();s.trail.material.dispose();explode(s.end.x,s.end.y,s.end.z,s.grand,s.heart,s.style);if(s.grand){setTimeout(()=>explode(s.end.x-2,s.end.y+1,-3,false,false,"chrysanthemum"),150);setTimeout(()=>explode(s.end.x+2,s.end.y-.6,-4,false,false,"willow"),320)}shells.splice(i,1)}}
-for(let i=bursts.length-1;i>=0;i--){const p=bursts[i];p.age+=dt;const a=p.pts.geometry.attributes.position.array;for(let j=0;j<p.vel.length;j++){const v=p.vel[j];v.y-=dt*(p.style==="willow"?1.25:3);v.multiplyScalar(1-dt*(p.style==="willow"?.12:.38));a[j*3]+=v.x*dt;a[j*3+1]+=v.y*dt;a[j*3+2]+=v.z*dt}p.pts.geometry.attributes.position.needsUpdate=true;p.pts.material.opacity=Math.max(0,1-p.age/p.life);if(p.age>p.life){scene.remove(p.pts);p.pts.geometry.dispose();p.pts.material.dispose();bursts.splice(i,1)}}drawFestiveOverlay(now);composer.render()}
-requestAnimationFrame(animate);
-const fortuneWords=["黄金万两","财源广进","鸿运当头","万事胜意","前程似锦","福运满堂"];
-const fortuneEl=document.querySelector("#fortune");function showFortune(){fortuneEl.textContent=fortuneWords[Math.floor(Math.random()*fortuneWords.length)];fortuneEl.classList.remove("show");void fortuneEl.offsetWidth;fortuneEl.classList.add("show")}setTimeout(showFortune,2200);setInterval(showFortune,11500);
-for(let k=0;k<14;k++)setTimeout(()=>{randomShow();if(k%3===0)randomShow()},k*170);
-
-function updateCountdown(){const target=new Date(2027,0,1,0,0,0).getTime(),left=Math.max(0,target-Date.now()),days=Math.floor(left/86400000),hours=Math.floor(left%86400000/3600000),mins=Math.floor(left%3600000/60000),secs=Math.floor(left%60000/1000);const el=document.querySelector("#countdownValue");document.querySelector("#countdown").style.display=effectOn.countdown?"block":"none";el.textContent=left===0?"2027 · 新年快乐":days+"天 "+String(hours).padStart(2,"0")+":"+String(mins).padStart(2,"0")+":"+String(secs).padStart(2,"0")}updateCountdown();setInterval(updateCountdown,1000);
-const yearDisplay=document.querySelector("#yearDisplay");let yearMotion=0;setInterval(()=>{yearDisplay.classList.remove("flip","roll");if(effectOn.flip&&effectOn.roll){void yearDisplay.offsetWidth;yearDisplay.classList.add(yearMotion++%2?"roll":"flip")}else if(effectOn.flip){void yearDisplay.offsetWidth;yearDisplay.classList.add("flip")}else if(effectOn.roll){void yearDisplay.offsetWidth;yearDisplay.classList.add("roll")}},7200);
-function decodeText(el){const finalText=el.dataset.final||el.textContent;el.dataset.final=finalText;const chars="01/\\<>#$%&*";let frame=0;const total=22;const timer=setInterval(()=>{el.textContent=finalText.split("").map((ch,i)=>ch===" "||i<frame/total*finalText.length?ch:chars[Math.floor(Math.random()*chars.length)]).join("");if(++frame>total){el.textContent=finalText;clearInterval(timer)}},38)}setTimeout(()=>{if(effectOn.decode)decodeText(document.querySelector(".headline"))},900);setTimeout(()=>{if(effectOn.decode)decodeText(document.querySelector(".wish"))},1700);\naddEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.35:1.7));renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);bloom.setSize(innerWidth,innerHeight)});
-
+<script>
+(()=>{
+const canvas=document.querySelector('#festiveFX'),ctx=canvas.getContext('2d',{alpha:true});
+const $=s=>document.querySelector(s);
+const panel=$('#fxPanel'),year=$('#yearDisplay'),countdown=$('#countdown'),countdownValue=$('#countdownValue');
+const keys=['fireworks','heart','confetti','balloons','gold','drones','flip','roll','decode','countdown'];
+const on={};keys.forEach(k=>on[k]=true);
+let W=0,H=0,D=1,last=0,autoAt=0,yearTick=0,droneTick=0,droneText='2027',audio=null,soundOn=false;
+const sparks=[],confetti=[],balloons=[],gold=[],droneDots=[];
+const colors=['#ffd27c','#ff9d68','#fff0c2','#9ccfff','#ff7c91','#c5a1ff','#9ef0d2'];
+function resize(){D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;canvas.width=W*D;canvas.height=H*D;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(D,0,0,D,0,0);confetti.length=0;balloons.length=0;gold.length=0;for(let i=0;i<(W<700?85:170);i++)confetti.push({x:Math.random()*W,y:Math.random()*H,v:35+Math.random()*100,r:2+Math.random()*4,a:Math.random()*6,spin:(Math.random()-.5)*.12,c:colors[i%colors.length]});for(let i=0;i<(W<700?7:14);i++)balloons.push({x:Math.random()*W,y:H+Math.random()*H,r:12+Math.random()*15,v:18+Math.random()*26,a:Math.random()*6,c:colors[i%colors.length]});for(let i=0;i<32;i++)gold.push({x:Math.random()*W,y:Math.random()*H,r:7+Math.random()*12,v:12+Math.random()*32,a:Math.random()*6,k:i%3});}
+addEventListener('resize',resize);resize();
+function launch(x=Math.random()*W*.8+W*.1,y=H*(.2+Math.random()*.42),heart=false){const hue=heart?335:Math.random()*360;const count=heart?150:100;for(let i=0;i<count;i++){let a=Math.random()*Math.PI*2,sp=heart?1.2+Math.random()*2.2:1.1+Math.random()*4.1;if(heart){const t=a;const hx=16*Math.pow(Math.sin(t),3)/18,hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/18; sparks.push({x,y,vx:hx*sp*2,vy:hy*sp*2,life:2.1+Math.random()*.9,age:0,r:1.2+Math.random()*2.4,c:'#ff79bd',g:.35})}else sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1.5+Math.random()*1.4,age:0,r:1+Math.random()*2.2,c:colors[Math.floor(Math.random()*colors.length)],g:.75})}}
+function drawGold(x,y,r,k){ctx.save();ctx.translate(x,y);if(k===1){ctx.fillStyle='#b77a35';ctx.strokeStyle='#ffe09a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#281b13';ctx.fillRect(-r*.25,-r*.25,r*.5,r*.5);ctx.fillStyle='#ffe7a4';ctx.font='bold '+Math.max(7,r*.45)+'px serif';ctx.textAlign='center';ctx.fillText('福',0,r*.75)}else if(k===2){ctx.fillStyle='#b8172c';ctx.strokeStyle='#ffe09a';ctx.beginPath();ctx.roundRect(-r*.7,-r,r*1.4,r*2,4);ctx.fill();ctx.stroke();ctx.fillStyle='#ffe7a4';ctx.font='bold '+r+'px serif';ctx.textAlign='center';ctx.fillText('福',0,r*.45)}else{ctx.fillStyle='#f5bd45';ctx.strokeStyle='#fff0a4';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-r,-r*.25);ctx.quadraticCurveTo(-r*1.1,-r,r*-.5,-r*.7);ctx.quadraticCurveTo(0,-r*.45,r*.5,-r*.7);ctx.quadraticCurveTo(r*1.1,-r,r,r*.25);ctx.quadraticCurveTo(r*.65,r*.85,0,r*.78);ctx.quadraticCurveTo(-r*.65,r*.85,-r,r*.25);ctx.fill();ctx.stroke();ctx.fillStyle='#fff1ae';ctx.font='bold '+Math.max(7,r*.45)+'px serif';ctx.textAlign='center';ctx.fillText('元宝',0,r*.25)}ctx.restore()}
+function drawDrones(t){if(!on.drones)return;ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 '+Math.min(W*.12,78)+'px Georgia,serif';ctx.shadowColor='#ffd36c';ctx.shadowBlur=18;ctx.fillStyle='#ffe5a0';ctx.globalAlpha=.72+.2*Math.sin(t*.002);ctx.fillText(droneText,W/2,H*.31);ctx.restore()}
+function frame(t){requestAnimationFrame(frame);const dt=Math.min((t-last)/1000,.04)||.016;last=t;ctx.clearRect(0,0,W,H);
+if(on.fireworks&&t-autoAt>650){launch();if(on.heart&&Math.random()<.12)launch(Math.random()*W,H*(.2+Math.random()*.35),true);autoAt=t}
+for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.age+=dt;p.x+=p.vx*60*dt;p.y+=p.vy*60*dt;p.vy+=p.g*dt*18;p.vx*=.994;p.vy*=.994;const a=Math.max(0,1-p.age/p.life);ctx.globalAlpha=a;ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=12;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();if(p.age>=p.life)sparks.splice(i,1)}
+ctx.globalAlpha=1;ctx.shadowBlur=0;
+if(on.confetti)for(const p of confetti){p.y+=p.v*dt;p.x+=Math.sin(t*.001+p.a)*.35;p.a+=p.spin;if(p.y>H+10){p.y=-10;p.x=Math.random()*W}ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.globalAlpha=.85;ctx.fillRect(-p.r/2,-p.r,p.r,p.r*1.8);ctx.restore()}
+if(on.balloons)for(const b of balloons){b.y-=b.v*dt;b.x+=Math.sin(t*.001+b.a)*.3;if(b.y<-b.r*3){b.y=H+b.r*2;b.x=Math.random()*W}ctx.save();ctx.translate(b.x+Math.sin(t*.001+b.a)*8,b.y);ctx.fillStyle=b.c;ctx.globalAlpha=.8;ctx.beginPath();ctx.ellipse(0,0,b.r*.76,b.r,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff8df';ctx.beginPath();ctx.moveTo(0,b.r);ctx.quadraticCurveTo(5,b.r*1.7,-2,b.r*2.5);ctx.stroke();ctx.restore()}
+if(on.gold)for(const b of gold){b.y+=b.v*dt;if(b.y>H+30){b.y=-30;b.x=Math.random()*W}drawGold(b.x+Math.sin(t*.001+b.a)*8,b.y,b.r,b.k)}
+drawDrones(t);requestAnimationFrame;}
+function tick(t){frame(t)}
+requestAnimationFrame(frame);
+function updateChecks(){document.querySelectorAll('[data-fx]').forEach(el=>{on[el.dataset.fx]=el.checked})}
+document.querySelectorAll('[data-fx]').forEach(el=>el.addEventListener('change',()=>{on[el.dataset.fx]=el.checked;apply()}));
+function apply(){countdown.style.display=on.countdown?'block':'none';if(!on.flip&&!on.roll)year.classList.remove('flip','roll');}
+$('#fxAll').onclick=()=>{document.querySelectorAll('[data-fx]').forEach(el=>el.checked=true);updateChecks();apply()};
+$('#fxNone').onclick=()=>{document.querySelectorAll('[data-fx]').forEach(el=>el.checked=false);updateChecks();apply()};
+$('#fxCollapse').onclick=()=>{panel.classList.toggle('closed');$('#fxCollapse').textContent=panel.classList.contains('closed')?'展开':'收起'};
+$('#burst').onclick=()=>{for(let i=0;i<4;i++)launch(Math.random()*W*.8+W*.1,H*(.18+Math.random()*.42))};
+$('#heart').onclick=()=>{if(on.heart)launch(W/2,H*.42,true)};
+$('#style').onclick=e=>{const opts=['牡丹','金柳','环形','双层','随机'];yearTick=(yearTick+1)%opts.length;e.currentTarget.textContent='弹型：'+opts[yearTick];launch(W/2,H*.4)};
+$('#sound').onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent='声音：'+(soundOn?'已开启':'开启声音');if(soundOn){try{audio=new Audio('https://orangefreesounds.com/wp-content/uploads/2022/12/Firecrackers-sound.mp3');audio.loop=true;audio.volume=.45;audio.play().catch(()=>{})}catch(_){}}else if(audio)audio.pause()};
+canvas.addEventListener('pointerdown',e=>launch(e.clientX,e.clientY,false));
+function countdownTick(){const target=new Date(2027,0,1,0,0,0).getTime(),left=Math.max(0,target-Date.now()),d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);countdownValue.textContent=left===0?'2027 · 新年快乐':d+'天 '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');countdown.style.display=on.countdown?'block':'none'}countdownTick();setInterval(countdownTick,1000);
+setInterval(()=>{if(!on.flip&&!on.roll)return;year.classList.remove('flip','roll');void year.offsetWidth;year.classList.add(on.flip&&on.roll?(yearTick++%2?'flip':'roll'):on.flip?'flip':'roll')},4300);
+function decode(el){if(!on.decode)return;const txt=el.dataset.final||el.textContent;el.dataset.final=txt;const chars='01/<>#$%&*';let n=0;const timer=setInterval(()=>{if(!on.decode){el.textContent=txt;clearInterval(timer);return}el.textContent=txt.split('').map((c,i)=>c===' '||i<n/20*txt.length?c:chars[Math.random()*chars.length|0]).join('');if(++n>20){el.textContent=txt;clearInterval(timer)}},45)}
+setTimeout(()=>decode($('.headline')),800);setTimeout(()=>decode($('.wish')),1400);
+setInterval(()=>{if(!on.drones)return;droneText=droneText==='2027'?'财源广进':'2027'},7000);
+setTimeout(()=>{if(on.fireworks){launch(W*.25,H*.4);launch(W*.72,H*.34);launch(W*.5,H*.27)}},350);
+})();
 </script></body></html>
